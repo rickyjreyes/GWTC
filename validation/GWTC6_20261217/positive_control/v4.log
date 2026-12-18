@@ -1,0 +1,14 @@
+Wrote ../positive_control/v4_gwtc5_repro.csv
+Published k      : 9.7 (NO SCAN)
+Frozen amplitude : 0.38534802
+Holdout N        : 104 positive finite
+Delta 2logL      : 9.9501856
+gamma=0: p=0.0055994401, ge=55/10000, PASS_STRUCTURED_NULL_SCENARIO
+gamma=1.5: p=0.00019998, ge=1/10000, PASS_STRUCTURED_NULL_SCENARIO
+gamma=2.5: p=0.00029997, ge=2/10000, PASS_STRUCTURED_NULL_SCENARIO
+Worst-case p     : 0.0055994401
+VERDICT          : PASS_ALL_STRUCTURED_NULLS
+
+real	0m11.395s
+user	0m11.296s
+sys	0m0.062s

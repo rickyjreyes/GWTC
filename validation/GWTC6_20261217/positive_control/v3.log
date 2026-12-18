@@ -1,0 +1,13 @@
+Wrote ../positive_control/v3_gwtc5_repro.csv
+Frozen KDE h     : 0.19675997
+Frozen k         : 9.7941176
+Frozen amplitude : 0.38500955
+Holdout N        : 104 positive finite
+Training-span    : 104 inside; 0 outside
+Delta 2logL      : 10.012203
+p holdout        : 0.00089991001 (N_null=10000)
+VERDICT          : PASS_ROBUSTNESS_FIXED_MODE
+
+real	0m1.760s
+user	0m1.774s
+sys	0m0.095s
