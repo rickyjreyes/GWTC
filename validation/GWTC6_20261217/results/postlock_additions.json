@@ -1,0 +1,79 @@
+{
+  "note": "POST-LOCK additions, written AFTER the primary GWTC-6.0 result was known.",
+  "A_missing_at_null_N100": {
+    "realizations": 2000,
+    "stat_median": 3.13792684657459,
+    "p_median": 0.026297370262973702,
+    "frac_p_lt_0p05": 0.705
+  },
+  "B_jackknife": {
+    "loo_p_max": 0.0160983901609839,
+    "loo_p_min": 0.0059994000599940004,
+    "loo_event_with_max_p": "GW250208_112702",
+    "n_positive_contributions": 41,
+    "n_events": 67,
+    "top_contributors": [
+      {
+        "event": "GW250226_224838",
+        "contribution": 0.6674666242058725
+      },
+      {
+        "event": "GW250208_112702",
+        "contribution": 0.6658431869191151
+      },
+      {
+        "event": "GW250911_074639",
+        "contribution": 0.6639810655385271
+      },
+      {
+        "event": "GW250213_151127",
+        "contribution": 0.662744903970422
+      },
+      {
+        "event": "GW250211_043543",
+        "contribution": 0.6615290107786922
+      }
+    ],
+    "min_top_events_removed_to_reach_p_ge_0p05": 5,
+    "removal_path": [
+      {
+        "n_removed": 1,
+        "p": 0.0160983901609839
+      },
+      {
+        "n_removed": 2,
+        "p": 0.021497850214978503
+      },
+      {
+        "n_removed": 3,
+        "p": 0.026797320267973202
+      },
+      {
+        "n_removed": 4,
+        "p": 0.04129587041295871
+      },
+      {
+        "n_removed": 5,
+        "p": 0.0580941905809419
+      }
+    ]
+  },
+  "C_pooled_GWTC5holdout_plus_GWTC6_NONPROSPECTIVE": {
+    "n": 171,
+    "statistic_2loglr": 15.45210850804104,
+    "p": 9.999000099990002e-05
+  },
+  "D_calibrated_posterior_aware": {
+    "statistic_posterior_expected": 2.3130771884198857,
+    "null_n": 10000,
+    "null_mean": -5.660430918688252,
+    "null_sd": 3.3074114201041134,
+    "exceedances": 78,
+    "p": 0.007899210078992101,
+    "power_under_frozen_alt": 0.4418,
+    "alt_mean": -0.5007566003330968,
+    "mean_abs_chi": 0.691960738710912,
+    "point_estimate_statistic": 5.501922928433937,
+    "model": "translation-invariant posterior errors in ln Mchirp; PE-prior weighted; no population/selection reweighting"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "GWTC6_INDEPENDENT_VALIDATION_VERDICT_V1",
+  "final_verdict": "PASS",
+  "basis": "Original prospective acceptance criteria of protocols/future_gwtc_v1.json satisfied: positive statistic and p<0.05 with 10,000 fixed-model nulls, single evaluation of a manifest committed and pushed before evaluation.",
+  "prediction_commits": {
+    "v4_freeze": "a4dd49d (in PR #7, merged 2026-08-26T23:01:00Z)",
+    "future_protocol": "764c0bc (in PR #17, merged 2026-10-14T23:33:26Z)"
+  },
+  "frozen_mode": {
+    "k": 9.7,
+    "amplitude": 0.38534801946867075,
+    "phase_rad": 1.0982350914698238,
+    "a_cos": 0.17539820818119706,
+    "b_sin": 0.34311596388867205,
+    "normalizer_Z": 1.051624662201406,
+    "observable": "ln(source-frame chirp mass / Msun)"
+  },
+  "release": {
+    "id": "GWTC-6.0",
+    "doi": "10.7935/mfe7-gm11",
+    "zenodo_public": "2026-12-16"
+  },
+  "manifest": {
+    "sha256": "4804b68a2ec041e3a3745f26d44744e89971f847576f35ecd5863622ff2045fa",
+    "commit": "b28cecf1becffbbf334b762451cb586db3cf90a3",
+    "github_push_utc": "2026-12-18T00:05:39Z"
+  },
+  "events": {
+    "new_primary": 100,
+    "eligible_p_astro": 100,
+    "valid_mass_evaluated": 67,
+    "invalid_mass_counted": 33,
+    "excluded_already_historical": 1
+  },
+  "primary": {
+    "statistic_2loglr": 5.501922928433937,
+    "exceedances": 83,
+    "null_n": 10000,
+    "seed": 20261014,
+    "p": 0.008399160083991601,
+    "mc_se": 0.0009126124146577825,
+    "exceed_rate_cp95": [
+      0.006616170412782055,
+      0.010278851963669339
+    ],
+    "evaluator_verdict": "PASS_FUTURE_FROZEN_MODE"
+  },
+  "power_at_N67_under_frozen_alt": 0.7168,
+  "not_a_claim": "Statistical replication of a frozen log-periodic residual relative to a frozen KDE baseline; not evidence for any physical mechanism, including WCT."
+}

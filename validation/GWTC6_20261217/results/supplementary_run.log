@@ -1,0 +1,20 @@
+{
+  "label": "GWTC-6.0-new-events",
+  "n_events": 67,
+  "primary_recomputed": {
+    "exceedances": 83,
+    "null_n": 10000,
+    "p": 0.008399160083991601,
+    "mc_se": 0.0009126124146577825,
+    "exceed_rate_cp95": [
+      0.006616170412782055,
+      0.010278851963669339
+    ],
+    "statistic_2loglr": 5.501922928433937,
+    "null_mean": -4.914262226613728,
+    "null_sd": 4.4449861483173185,
+    "z_vs_null": 2.3433560437507293,
+    "critical_stat_alpha_0p05": 2.4025524112617287,
+    "verdict": "PASS"
+  }
+}
