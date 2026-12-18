@@ -1,0 +1,12 @@
+Wrote ../positive_control/v1_gwtc5_repro.csv
+Frozen k       : 9.6023256
+Frozen phase   : -0.79107765
+Frozen amplitude: 0.47106668
+Holdout N      : 104 in support; 0 outside
+DeltaD holdout : 10.035425
+p holdout      : 0.00129987 (N_null=10000)
+VERDICT        : PASS_FIXED_MODE
+
+real	0m1.542s
+user	0m1.480s
+sys	0m0.087s
