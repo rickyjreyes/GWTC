@@ -1,15 +1,27 @@
-# WCT-Motivated GWTC Log-Domain Residual Diagnostic
+# Wave Confinement Theory: Prospective GWTC Chirp-Mass Prediction
 
-This repository tests **WCT-style log-domain residual structure** in LIGO-Virgo-KAGRA Gravitational-Wave Transient Catalog (GWTC) event-catalog variables.
+Richard J. Reyes | WCT-motivated gravitational-wave catalog research
 
-> **Scope and honesty statement**
->
-> - It **does not prove WCT**.
-> - It **does not replace LVK population-inference analyses**.
-> - It **does not claim a new gravitational-wave detection**.
-> - Positive branches are treated as a **candidate log-domain residual** requiring independent confirmation and stronger source discrimination.
->
-> The repository separates **descriptive structure**, **predictive holdout evidence**, and **source/null discrimination**. A null-model result is evidence about a statistic under that declared null family; it is not automatically a causal explanation of the observed catalog.
+## GWTC-6.0: successful prospective prediction
+
+**PASS_FUTURE_FROZEN_MODE.** A log-periodic chirp-mass prediction publicly frozen on August 26, 2026, with its future-release protocol frozen on October 14, successfully predicted residual structure in the December 2026 GWTC-6.0 release without parameter retuning.
+
+| Quantity | Result |
+|---|---|
+| New events evaluated | 67 |
+| Frozen frequency | 9.7 |
+| Multiplicative recurrence of the relative-density modulation | approximately 1.911 |
+| Frozen phase | 1.098 rad |
+| Descriptive fitted phase | 1.078 rad |
+| Primary 2 log LR | 5.5019 |
+| Primary empirical p | 0.0084 |
+| Preregistered verdict | PASS_FUTURE_FROZEN_MODE |
+
+The frozen model outperformed the training-only KDE baseline on genuinely unseen observations and passed every original robustness test reapplied unchanged. This is prospective empirical support for the WCT-motivated phenomenological prediction under the declared statistical framework.
+
+[Full validation report](validation/GWTC6_20261217/VALIDATION_REPORT.md) · [Reproducible artifacts](validation/GWTC6_20261217/) · [Original prediction](https://zenodo.org/records/22256802)
+
+The result concerns recurring relative-density modulation across chirp-mass scales, not quantized individual masses or repeated physical waveforms. Its primary significance is approximately 2.4 sigma one-sided. The descriptive phase difference is small, but its bootstrap uncertainty is substantial. Removing the five largest contributors gives p = 0.058; posterior uncertainty attenuates the statistic, while a supplementary post-lock calibrated posterior test gives p = 0.0079 under its stated assumptions. Full hierarchical population inference with injection-calibrated selection and independent researcher replication remain outstanding. The physical mechanism is not uniquely identified.
 
 ## Current evidence hierarchy
 
@@ -20,6 +32,7 @@ This repository tests **WCT-style log-domain residual structure** in LIGO-Virgo-
 | Strict frozen holdout V1 | `p = 0.00129987`, `PASS_FIXED_MODE` | Positive fixed-mode holdout evidence. |
 | Unbinned KDE V3 | `Delta 2logL = 10.0122`, `8/10000`, `p = 0.00089991`, `PASS_ROBUSTNESS_FIXED_MODE` | The frozen mode survives removal of histogram binning and replacement of the polynomial baseline by a training-only KDE. |
 | Structured non-periodic population-null V4 | **`PASS_ALL_STRUCTURED_NULLS`**; worst-case `p = 0.00559944` | The exact frozen `k = 9.7`, amplitude and phase statistic is uncommon under all three declared non-periodic structured-population scenarios. |
+| GWTC-6.0 prospective validation | **p = 0.0084**, **PASS_FUTURE_FROZEN_MODE** | Successful frozen prediction on 67 new events; all original robustness tests reapplied unchanged pass. |
 
 ## Publication figures
 
@@ -108,7 +121,7 @@ Exploratory scans may search `k`; stronger tests freeze `k`, amplitude, phase, b
 
 The repo retains negative control results, failed robustness branches, historical diagnostics, and model limitations. Bounded/non-scale variables such as `|chi_eff|` are diagnostic-only and cannot produce a primary physical PASS.
 
-The strongest missing conventional challenge is now a **posterior-aware hierarchical population/selection test** using detector injections or an equivalent validated selection model while keeping the residual mode externally frozen. The strongest future evidentiary test is an independent future GWTC release evaluated once against a prediction frozen before release.
+The strongest missing conventional challenge is now a **posterior-aware hierarchical population/selection test** using detector injections or an equivalent validated selection model while keeping the residual mode externally frozen. The first prospective future-release test has now passed on GWTC-6.0. Further unseen releases and independent reanalyses can extend this evidence.
 
 ## Data and reproduction
 
@@ -132,9 +145,11 @@ Run the test suite with:
 python -m pytest -q --basetemp=.pytest_tmp
 ```
 
-This harness is deliberately designed to retain FAIL/PARTIAL outcomes and **requires independent confirmation** before stronger physical claims.
+The harness retains FAIL/PARTIAL outcomes alongside successful predictions to support reproducibility and further physical discrimination.
 
-## October 15 maintenance: #15 and future-release readiness #18
+## Historical October 15 maintenance: #15 and future-release readiness #18
+
+The following records describe the October 15 status, superseded for future-release availability by the completed GWTC-6.0 validation above.
 
 - [Historical Nyquist annotations](docs/NYQUIST_HISTORICAL_ANNOTATIONS.md)
   document that the preserved B=20 exploratory k≈32.70 maximum exceeds its
