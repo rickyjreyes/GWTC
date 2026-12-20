@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/**"
       - "tests/**"
+      - "research/scale/**"
       - "validation/GWTC7/**"
       - "protocols/**"
       - "requirements.txt"
@@ -25,3 +26,8 @@ jobs:
         run: python -m compileall -q scripts tests
       - name: Unit and regression tests
         run: python -m pytest -q --basetemp=.pytest_tmp
+      - name: Check isolated scale lemmas
+        run: |
+          curl -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.23.0
+          "$HOME/.elan/bin/lean" research/scale/Scale.lean
