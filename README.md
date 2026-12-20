@@ -173,3 +173,4 @@ Download the current [GWOSC catalog-index JSON](https://gwosc.org/api/v2/catalog
 [Protocol and execution](validation/GWTC7/PROTOCOL.md) · [Power forecast](validation/GWTC7/POWER_FORECAST.md) · [Historical checks](validation/GWTC7/REPRODUCTION.json)
 
 No GWTC-7 result is reported. The WCT-motivated log-domain residual is a diagnostic of a specified reference density. It does not prove WCT and does not replace LVK population inference.
+Any physical interpretation requires independent confirmation.
