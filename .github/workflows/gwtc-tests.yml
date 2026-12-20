@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/**"
       - "tests/**"
+      - "research/hierarchy/**"
       - "validation/GWTC7/**"
       - "protocols/**"
       - "requirements.txt"
@@ -25,3 +26,4 @@ jobs:
         run: python -m compileall -q scripts tests
       - name: Unit and regression tests
         run: python -m pytest -q --basetemp=.pytest_tmp
+      - run: python research/hierarchy/reference.py
