@@ -33,3 +33,4 @@ jobs:
           "$HOME/.elan/bin/lean" research/scale/Scale.lean
       - name: Historical transfer diagnostics
         run: python research/scale/check.py
+      - run: python research/scale/second/check.py
