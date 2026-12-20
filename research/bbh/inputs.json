@@ -1,0 +1,37 @@
+{
+  "06_events.zip": {
+    "url": "https://zenodo.org/api/records/25102420/files/06_events.zip/content",
+    "md5": "49aa9755b0d8cdb57e1e0d6bad82bd29",
+    "sha256": "3555043627909ce8c483127b40219580d54848bdb434f9aa158762f1a37e1b52"
+  },
+  "07_sensitivity_estimates.zip": {
+    "url": "https://zenodo.org/api/records/25102420/files/07_sensitivity_estimates.zip/content",
+    "md5": "f3f188bc44117806e12128979b1cb1e1",
+    "sha256": "ba655c01d63f900ec5465cc94264a43765eda6177f25161faf50cf5988b81f1d"
+  },
+  "search5.h5": {
+    "url": "https://zenodo.org/api/records/20348004/files/IGWN-GWTC5p0-29ebe06b7_25-SearchSummaryTable.hdf5/content",
+    "md5": "d4c0e5e32bb00139eaaaa15fb810d95b",
+    "sha256": "419ce370a6778990665813277f7300233b395a24c4350c5d2bf91022720f14f3"
+  },
+  "search6.h5": {
+    "url": "https://zenodo.org/api/records/24406545/files/IGWN-GWTC6p0-31a88669f_20-SearchSummaryTable.hdf5/content",
+    "md5": "ace7e7373d41337b38bcc1e736250901",
+    "sha256": "e652c473b876aa982f9c03017947c70c7ceb061b218c54d7f7b97b4681edbb4d"
+  },
+  "pe5.h5": {
+    "url": "https://zenodo.org/api/records/20348005/files/IGWN-GWTC5p0-29ebe06b7_25-PESummaryTable.hdf5/content",
+    "md5": "4655c648713f5f7c52256b9dbda7a0ff",
+    "sha256": "e6437d5763066e0b6f42f913309f4bcc1e1c50a24aa19335ab8d35198216539b"
+  },
+  "pe6.h5": {
+    "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-PESummaryTable.hdf5/content",
+    "md5": "3c44deb11c95694aa6285b7d63d968af",
+    "sha256": "22d92426c5638b3ad7c5c25d90f9d16f9cbaa264e7d1390945a1e96228cccf7a"
+  },
+  "cum.md": {
+    "url": "https://zenodo.org/api/records/22286569/files/gwtc-6_o1234abc_sensitivity-estimates.md/content",
+    "md5": "fd8330e10a36f37473f71b8f876d65f0",
+    "sha256": "04bf1b69d1d769991b6b2864912185d5000b3d898c14417ae58d4babdace1c35"
+  }
+}

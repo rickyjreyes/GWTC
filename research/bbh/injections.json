@@ -1,0 +1,35 @@
+{
+  "sha256": "46fb35951d288e442670b299791f77676959106e05f552a7b2685f2219832de6",
+  "rows": 4404136,
+  "fields": 119,
+  "datasets": [
+    "events"
+  ],
+  "astro_fields": [
+    "cwb-bbh_p_astro",
+    "gstlal_p_astro",
+    "mbta_p_astro"
+  ],
+  "searches": [
+    "cwb-bbh",
+    "gstlal",
+    "mbta",
+    "pycbc"
+  ],
+  "windows": {
+    "O4b": {
+      "stored": 1643854,
+      "far_below_quarter": 467388,
+      "no_visible_pastro": 9483,
+      "pycbc_only_far_no_visible_pastro": 9406,
+      "positive_iso_ratio": 464944
+    },
+    "O4c": {
+      "stored": 1450052,
+      "far_below_quarter": 380401,
+      "no_visible_pastro": 6586,
+      "pycbc_only_far_no_visible_pastro": 6506,
+      "positive_iso_ratio": 378536
+    }
+  }
+}
