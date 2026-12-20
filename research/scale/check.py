@@ -46,3 +46,15 @@ for file in ['positive_control/gwtc5_holdout_events.json','results/gwtc6_include
 assert abs(s.sum()-5.501922928433937)<1e-9
 for v in (k,31.3265306122449/np.pi,31.3265306122449,7.02583,15.22108):
     print(v,np.exp(2*np.pi/v))
+
+# Exploratory broad-background stress test on the last (GWTC-6) sample.
+def log_density(c, h):
+    u = (np.log(x.M_chirp.to_numpy())[:, None]-c)/h
+    return logsumexp(-u*u/2, axis=1)-np.log(len(c)*h)
+
+model = json.loads((V/'frozen_inputs/tables/gwtc_v3_frozen_unbinned_kde_mode.json').read_text())
+baseline = log_density(model['train_ell'], model['selected_bandwidth'])
+peaks = log_density(np.log([8,14,26,45]), .09)
+for w in (.1, .25, .5):
+    print('peak fraction, tilted minus mixture 2logLR', w,
+          s.sum()-2*np.log1p(w*np.expm1(peaks-baseline)).sum())

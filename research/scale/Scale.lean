@@ -19,3 +19,18 @@ theorem originFreedom {X : Type} (solution : X → Prop) (shift : X → X)
 
 #print axioms phaseGap
 #print axioms originFreedom
+
+-- Abstract incompatibility used after analytic continuation.
+-- The extension, a uniform bound and growth beyond it are hypotheses.
+theorem noExtendedWeight {S X : Type} (le : X → X → Prop)
+    (weight growth : S → X) (bound : X)
+    (bounded : ∀ s, le (weight s) bound)
+    (escapes : ∃ s, ¬ le (growth s) bound) :
+    ¬ (∀ s, weight s = growth s) := by
+  intro identity
+  obtain ⟨s, hs⟩ := escapes
+  apply hs
+  rw [← identity s]
+  exact bounded s
+
+#print axioms noExtendedWeight
