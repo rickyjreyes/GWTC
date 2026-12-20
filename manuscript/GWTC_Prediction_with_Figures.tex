@@ -118,8 +118,10 @@ Current manuscript revision: December 20, 2026 (unpublished)\\
 
 % ============================================================
 \begin{abstract}
-We investigate a log-periodic residual in the detected source-frame chirp-mass
-distribution of gravitational-wave events. Two training-only formulations,
+We test a Wave Confinement Theory (WCT) log-periodic spectral hypothesis
+in the detected source-frame chirp-mass distribution of gravitational-wave
+events. Its harmonic and exponential-link equations originate in the
+author's earlier WCT spectral studies. Two training-only formulations,
 a binned polynomial-Poisson model and an unbinned Gaussian kernel-density
 estimate (KDE), identified nearby angular frequencies in natural log mass,
 9.6023 and 9.7941. Their historical GWTC-5 holdout evaluations used the same
@@ -140,8 +142,8 @@ and hierarchical calibration against conventional astrophysical populations
 remains incomplete. The next prospective test is registered for the first
 complete official GWTC-7.0 release, without changing the model. These results
 establish a positive prospective test under a specified detected-mass null.
-They do not establish a population discovery or a physical derivation from
-Wave Confinement Theory.
+They do not establish a population discovery or a first-principles
+derivation of the fitted frequency from WCT dynamics.
 \end{abstract}
 
 % ============================================================
@@ -185,8 +187,11 @@ A\cos(k\ell+\phi),
 \end{equation}
 where
 \begin{equation}
-A=\sqrt{a^2+b^2}.
+A=\sqrt{a^2+b^2},\qquad \phi=-\operatorname{atan2}(b,a).
 \end{equation}
+Here the plus-sign phase convention is used only for this general
+harmonic representation. The frozen V4 model below uses the minus-sign
+convention specified in Eq.~\eqref{eq:wct-to-gwtc}.
 
 The parameter \(k\) is the log-domain angular frequency.
 
@@ -211,16 +216,119 @@ a particular analysis window. However, \(n\) depends explicitly on
 Accordingly, the prospective prediction presented in this paper is stated
 primarily in terms of \(k\), not \(n\).
 
-The analysis was originally motivated by Wave Confinement Theory (WCT) \cite{WCT},
-which motivates investigation of recurring scale, winding, and resonant
-structure. The statistical analysis presented here, however, is intentionally
-separated from that physical interpretation.
+The theoretical origin of the tested equations is Richard J. Reyes's Wave
+Confinement Theory (WCT) research program \cite{WCT}. In particular, the
+earlier WCT neutrino, collider and atomic-line manuscripts explicitly
+introduce the log-periodic ansatz, its scale-coordinate transformation,
+the harmonic log-link and active-domain winding
+\cite{WCTJUNO,WCTLHC,WCTWinding,WCTNIST}. This paper adapts that
+equation family to gravitational-wave chirp masses. The following
+section establishes the mathematical provenance of the statistical model
+and distinguishes it from an unresolved physical derivation.
 
 The central empirical question is whether the residual predicts held-out
 data. GWTC-5 served as historical holdout and robustness evidence, while
 GWTC-6 is the first prospective independent catalog-level test of the
 final V4 tilt. The original training and historical results are retained
 below for provenance.
+
+% ============================================================
+\section{Theoretical origin and derivation of the GWTC model from the WCT spectral ansatz}
+\label{sec:wct-provenance}
+
+The foundational WCT framework, published in 2025
+\cite{WCT}, investigates wave confinement, resonant structure and
+geometric scale selection. The particular equations tested here have
+direct precedents in four of the author's papers released before the
+August 2026 GWTC manuscript.
+
+\subsection{Logarithmic harmonic and change of observable}
+The November 2025 WCT ghost-mode paper \cite{WCTJUNO}, Eqs.~(10)--(11)
+of the November 25 revision, specifies the multiplicative
+spectral perturbation
+\begin{equation}
+\Phi(E)=\Phi_0(E)[1+\delta_g(E)],\qquad
+\delta_g(E)=A_g\cos\!\left(k_\ell\ln\frac{E}{E_0}+\phi_g\right).
+\label{eq:wct-ghost}
+\end{equation}
+This is the earlier WCT spectral ansatz from which the harmonic form
+used in GWTC is adapted. The April 2026 WCT flavor-physics paper
+\cite{WCTLHC}, Eqs.~(9)--(13), carries this ansatz into logarithmic
+dilepton momentum transfer using $E\propto\sqrt{q^2}$ and combines
+it with a phenomenological curvature factor. It shows explicitly
+how a change of observable rescales log-frequency and changes the
+phase convention. No numerical frequency is transferred from
+either system to GWTC.
+
+For the gravitational-wave application, define the dimensionless
+argument
+\begin{equation}
+x=\ln\!\left(\frac{M_{c,\mathrm{source}}}{M_\odot}\right).
+\end{equation}
+The corresponding first harmonic, with the GWTC V4 phase convention, is
+\begin{equation}
+g(x)=A\cos(kx-\phi)=a\cos(kx)+b\sin(kx),
+\quad a=A\cos\phi,\quad b=A\sin\phi.
+\label{eq:wct-to-gwtc}
+\end{equation}
+This is an algebraic adaptation of the WCT spectral ansatz. The
+identification of chirp mass as the logarithmic observable is the
+phenomenological hypothesis tested in this work.
+
+\subsection{Exponential harmonic and probability normalization}
+The May 2026 NIST atomic-line study \cite{WCTNIST}, Eq.~(13), already
+implements the same quadrature harmonic inside a Poisson log-link:
+\begin{equation}
+\mu_j(k)=B_j\exp\!\left(
+ [X_0\beta(k)]_j+a(k)\cos(k\ell_j)+b(k)\sin(k\ell_j)
+\right).
+\label{eq:wct-nist-link}
+\end{equation}
+The GWTC unbinned model inherits the functional structure of this
+earlier WCT spectral analysis. Given the normalized baseline density
+$q_0(x)$ in log chirp mass, exponentiating the quadrature harmonic
+and requiring unit integral gives
+\begin{equation}
+q_1(x)=\frac{q_0(x)e^{g(x)}}{Z},\qquad
+Z=\int q_0(u)e^{g(u)}\,du.
+\label{eq:wct-gwtc-density}
+\end{equation}
+Consequently the fixed-sample log-likelihood ratio is
+\begin{equation}
+2\log\frac{\prod_i q_1(x_i)}{\prod_i q_0(x_i)}
+=2\sum_i\left[g(x_i)-\ln Z\right].
+\label{eq:wct-gwtc-lr}
+\end{equation}
+Equations~\eqref{eq:wct-to-gwtc}--\eqref{eq:wct-gwtc-lr} make the
+connection to the earlier WCT spectral equations explicit. The
+exponential link defines a positive density for any finite amplitude.
+It is a statistical choice, not an assertion that the WCT field
+equations uniquely require an exponential population density.
+
+\subsection{Scale recurrence and observable winding}
+The May 2026 open-data collider study \cite{WCTWinding},
+Eqs.~(21)--(22), distinguishes closed-loop phase winding from the
+observable cycle count over a finite logarithmic support. The NIST
+study \cite{WCTNIST}, Eq.~(19), uses the same active-domain relation
+as Eq.~\eqref{eq:winding}. In this notation the modeled residual
+repeats under the mass rescaling
+\begin{equation}
+\frac{M_c'}{M_c}=\exp(2\pi/k),
+\qquad g(x+2\pi/k)=g(x).
+\end{equation}
+This is an identity of the selected harmonic. It does not imply
+periodicity of the baseline or geometric quantization of individual
+compact-binary masses.
+
+The provenance is therefore specific: the log-harmonic and winding
+equations were introduced in the author's earlier WCT spectral work,
+and the GWTC likelihood follows by adapting the harmonic log-link
+to a normalized chirp-mass density. The numerical frequency
+$k=9.7$, amplitude, phase and baseline were determined empirically
+and frozen as described below. A derivation of those values or of
+the chirp-mass population mapping directly from WCT governing
+dynamics has not been established. A spatial finite wavenumber is
+not itself a dimensionless log-mass frequency.
 
 % ============================================================
 \section{Scope of the Claim}
@@ -1210,10 +1318,15 @@ and predictive model checks
 \cite{MillerPredictiveChecks,HoldoutPredictiveChecks} have substantial
 precedent. This paper's contribution is the particular frozen
 chirp-mass residual and its prospective test, not those methods
-individually. WCT \cite{WCT} motivated the search for recurring scales.
-No derivation of the frequency or phase from WCT field equations
-is established. An empirical preference over a specified detected-mass
-null is insufficient to identify a unique physical mechanism.
+individually. Section~\ref{sec:wct-provenance} documents the author's
+prior WCT equations and the normalized statistical construction used
+here. This establishes provenance of the functional hypothesis.
+A physical forward map from the WCT field equations to a binary
+chirp-mass distribution and an independent derivation of its frequency
+and phase remain unresolved. The empirical result is therefore an
+evaluation of a specific WCT-derived phenomenological model against
+its declared null, not a unique test of WCT against all physical
+alternatives.
 
 \section{Reproducibility and data availability}
 The \href{https://github.com/rickyjreyes/GWTC}{public repository}
@@ -1239,8 +1352,10 @@ The fixed V4 test passed its preregistered GWTC-6 KDE criterion on
 $2.391\sigma$ and refined $2.344\sigma$ significance under the same
 specified null. The combined 171-event value of nominal
 $3.955\sigma$ is retrospective and lacks a historical selection
-correction. The physical population and selection explanations
-remain unresolved. The registered GWTC-7 primary test is unchanged,
+correction. The tested functional form follows the author's earlier WCT
+log-periodic spectral equations, with its numerical parameters fixed
+empirically. A physical derivation of those parameters, population
+structure and selection effects remain unresolved. The registered GWTC-7 primary test is unchanged,
 and its outcome, including a negative or inconclusive result,
 must be reported without changing the model or sample.
 The evidence warrants further independent testing when the
@@ -1275,7 +1390,9 @@ contains all per-file SHA-256 hashes.
 \item \path{validation/GWTC7/run.py}
 \end{enumerate}
 \clearpage
+\begingroup\small\sloppy
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0.15em}\setlength{\parskip}{0.15em}
 
 \bibitem{GWOSC}
 Gravitational Wave Open Science Center,
@@ -1293,6 +1410,32 @@ R. J. Reyes,
 2025.
 \url{https://doi.org/10.5281/zenodo.15644222}
 
+\bibitem{WCTJUNO}
+R. J. Reyes,
+\emph{JUNO Energy Resolution and Detectability of WCT Ghost-Mode Neutrinos},
+2025 (original release November 20, revised November 25).
+\url{https://doi.org/10.5281/zenodo.17715872}
+
+\bibitem{WCTLHC}
+R. J. Reyes,
+\emph{A Curvature-Induced Log-Periodic Deformation of $C_9(q^2)$:
+Wave Confinement Theory and the LHCb $B^0\to K^{*0}\mu^+\mu^-$ Anomaly},
+April 23, 2026.
+\url{https://doi.org/10.5281/zenodo.19705254}
+
+\bibitem{WCTWinding}
+R. J. Reyes,
+\emph{Log-Spectral Structure and Koide-Like Winding Geometry in
+Open-Data $B^0\to K^{*0}\mu^+\mu^-$ Candidate Spectra},
+2026 (original release May 9, revised May 13).
+\url{https://doi.org/10.5281/zenodo.20164333}
+
+\bibitem{WCTNIST}
+R. J. Reyes,
+\emph{Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List},
+May 28, 2026.
+\url{https://doi.org/10.5281/zenodo.20435463}
+
 \bibitem{GWTC6Population}
 LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration,
 \emph{GWTC-6.0: Population Properties of Merging Compact Binaries}, 2026.
@@ -1302,7 +1445,7 @@ LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration,
 R. Abbott et al.
 (LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration),
 ``Population of Merging Compact Binaries Inferred Using Gravitational Waves
-through GWTC-3,''
+through GWTC-3,''\linebreak
 \emph{Physical Review X},
 vol.~13,
 011048,
@@ -1369,5 +1512,6 @@ Chapman and Hall,
 1989.
 
 \end{thebibliography}
+\endgroup
 
 \end{document}

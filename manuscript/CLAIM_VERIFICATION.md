@@ -76,4 +76,20 @@ Checked author/title/venue/year against the source catalog/publisher records, co
 | Silverman | https://catalogue.library.cern/legacy/1070306 |
 | McCullagh and Nelder | https://doi.org/10.1201/9780203753736 |
 
-Reviewed all 12 entries, original DOI history, and the pinned archived data and code references. The published Zenodo record is unchanged. Author approval, optional journal-specific formatting and the independent custodian arrangement remain outstanding.
+Reviewed all 16 entries, original DOI history, and the pinned archived data and code references. The published Zenodo record is unchanged. Author approval, optional journal-specific formatting and the independent custodian arrangement remain outstanding.
+
+
+## WCT equation lineage (source PDF verified against Zenodo file MD5)
+
+These documents all predate the original GWTC manuscript. Publication record dates and exact PDF MD5s were obtained from the Zenodo API and compared with the copies pinned in `geometry_of_resonance` commit `9c7664fe468c5081e7028a4b94bcacff35cee5e0`. This verifies source identity and equation provenance, not astrophysical validity.
+
+| Earlier work (record date) | DOI / equations | Verified PDF MD5 | Connection |
+|---|---|---|---|
+| JUNO Energy Resolution and Detectability of WCT Ghost-Mode Neutrinos (2025-11-20, PDF revised 2025-11-25) | [17715872](https://doi.org/10.5281/zenodo.17715872), (10)-(11) | `26e8408f10c1d7a469c1d664d7bcd926` | Explicit WCT logarithmic cosine ansatz; multiplicative flux link, not the GWTC exponential link. |
+| A Curvature-Induced Log-Periodic Deformation of C9(q²) (2026-04-23) | [19705254](https://doi.org/10.5281/zenodo.19705254), (9)-(13) | `6adef4b5d5d620d8ed0e12654d5e3799` | Adapts the WCT harmonic via a change of logarithmic observable, introducing a phenomenological curvature factor. |
+| Log-Spectral Structure and Koide-Like Winding Geometry (2026-05-09, PDF revised 2026-05-13) | [20164333](https://doi.org/10.5281/zenodo.20164333), (21)-(22) | `0dd9772e639577db7971d7bf5c02c9ee` | Distinguishes closed-loop phase winding from finite-support observable cycle count. |
+| Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List (2026-05-28) | [20435463](https://doi.org/10.5281/zenodo.20435463), (13), (19) | `9226b009e271f62c72a53e062b16f451` | Earlier sine/cosine exponential log-link and active-domain cycle count; normalized density and fixed-sample LR are the corresponding GWTC construction. |
+
+The paper adopts the sine/cosine form of the NIST equation (13), not its printed phase-sign convention in equations (14)-(15). GWTC V4 retains its own exact frozen convention, phi = atan2(b,a) for cos(kx - phi). The original GWTC introduction's plus-sign convention is explained explicitly. No parameters or effects have been transferred between experiments.
+
+The equation lineage establishes the pre-existing functional hypothesis and algebraic normalization, not a first-principles prediction of the selected frequency or phase. The audited source [SPECTRAL_OBSERVABLE_MAPPING.md](https://github.com/rickyjreyes/geometry_of_resonance/blob/9c7664fe468c5081e7028a4b94bcacff35cee5e0/docs/SPECTRAL_OBSERVABLE_MAPPING.md) documents the missing physical forward map. The primary result, prospective protocol and all 21 registered input checksums are unchanged.
