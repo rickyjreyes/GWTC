@@ -42,3 +42,23 @@ def test_likelihood_identity():
     t, loo = h.predictive(x, w)
     assert np.allclose(t, [0, 3.2, 6.4])
     assert np.allclose(loo, t[:, None] * 0.75)
+
+
+def test_historical_outputs():
+    import pandas as pd
+
+    lock = json.loads((H / "training.json").read_bytes())
+    for path, sha in lock["config"].items():
+        assert hashlib.sha256((H / path).read_bytes()).hexdigest() == sha
+    ledger = pd.read_csv(H / "contributions.csv")
+    assert ledger.name.nunique() == len(ledger) == 67
+    assert not set(lock["names"]).intersection(ledger.name)
+    assert len(set(lock["names"])) == 104
+    results = pd.read_csv(H / "diagnostics.csv")
+    assert len(results) == 6
+    for row in results.itertuples():
+        key = row.family + "_" + row.link
+        assert np.isclose(ledger[key].sum(), row.T)
+        assert np.isclose(ledger[key + "_loo"].min(), row.min_loo)
+        assert np.isclose(ledger[key + "_loo"].max(), row.max_loo)
+        assert row.status == "INCOMPLETE"

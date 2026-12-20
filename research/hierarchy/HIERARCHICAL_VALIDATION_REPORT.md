@@ -2,6 +2,34 @@
 
 **INCOMPLETE for all physical comparisons.** This retrospective study of Richard J. Reyes's [frozen GWTC prediction](https://doi.org/10.5281/zenodo.22256802) does not alter the prospective verdict. The original model is exponential in the harmonic. A linear factor with the same amplitude and phase is a different distribution. We report both. Only the former directly tests transfer of the original tilt.
 
+
+## Executed mixed-population diagnostics
+
+Training lock [966e5cd](https://github.com/rickyjreyes/GWTC/commit/966e5cdde4dab9bceec9cb6a073236c0b6067781) preceded O4c hierarchical scoring. SHA-256 of training.json is `fd16380947e81a9880889e25580796261d024625c68617b0a3be0db00aaa1c41`. Extracted 2,806,673 aligned mass ratio, redshift and source chirp mass samples across 104 O4b and 67 O4c events. The [provenance manifest](provenance.json) records official indexes and the 4,377,727,880 byte O4 file (verified MD5 41cc3f679bb594d9fd7952194e6597f7). All 67 test IDs were retained. Largest sampled secondary mass for GW250206_212530 was 2.24691 solar masses.
+
+Every mixed-source row is **INCOMPLETE** for significance. T is twice the joint log predictive ratio. Retention divides T by 5.50192293. The last column gives the range of T after single deletions.
+
+| Model with low-mass component | Link | T | T/event | Retention | Leave one out |
+|---|---|---:|---:|---:|---:|
+| PL+Peak | Original exp | 1.784 | 0.02663 | 32.4% | 1.200 to 2.638 |
+| PL+Peak | Linear | 1.336 | 0.01994 | 24.3% | 0.791 to 2.280 |
+| Two peaks | Original exp | 5.038 | 0.07519 | 91.6% | 3.438 to 5.883 |
+| Two peaks | Linear | 4.632 | 0.06913 | 84.2% | 2.994 to 5.560 |
+| Spline | Original exp | 3.870 | 0.05776 | 70.3% | 3.231 to 4.666 |
+| Spline | Linear | 3.431 | 0.05121 | 62.4% | 2.830 to 4.314 |
+
+[Full results](diagnostics.csv) · [Ordered contributions and deletion scores](contributions.csv) · [Recovery experiments](recovery.csv) · [Post-run sensitivity](sensitivity.csv)
+
+The baseline choice matters more than any individual gain. The unmodulated spline outscored unmodulated PL+Peak by 19.062 in twice log predictive density. Even the modulated two-peak model trailed the unmodulated spline by 5.559. Within the spline family the original tilt still gained 3.870. The spline training weights concentrate over 99% on one grid point under each link, a reason to test a broader model independently.
+
+All signs survived single deletions. However, a post-run Bayesian bootstrap of whole events (5,000 Dirichlet weight draws summing to 67, fixed training weights, reintegrated joint prediction) crossed zero in every case. Original exp 95% ranges were [−4.45,8.55], [−2.48,11.13], [−2.85,10.74] respectively. These are sensitivity ranges, not null p-values. The CSV prediction column compares all models to PL+Peak null. The interval columns compare each link to its own family null.
+
+![Sensitivity of the six gains](sensitivity.svg)
+
+Minimum O4c event and injection effective sample sizes exceeded 105 and 24,730. This does not verify prior coverage or the MC error gate. In 20,000 true-injection resamples per generator and comparison, positive scores occurred in 12.75–14.52% under the null and 86.07–87.24% under the tilt. A sign change is a much weaker test than exceeding a calibrated threshold. The recovery draws use different conditional statistics from the observed joint one. We do not use them to assign significance to observed scores.
+
+The result supports further testing of a possible residual. It does not establish significant excess relative to conventional populations. Preserve PR 26 unchanged. A future analysis requires a validated joint NSBH/BBH population, audited event priors and end-to-end selection and PE simulations.
+
 ## Checks before evaluation
 
 The [protocol](GWTC7_PREREGISTRATION.md) and diagnostic code were committed as 3ac2d0f before fitting. The existing GWTC-6 result, support audit, historical mixture results and posterior diagnostics were already known. No new analysis of this release can establish a second independent confirmation. O4b is training only for this extension. The original V3 KDE used its original earlier training population. No future data were used.
@@ -50,6 +78,7 @@ Use Python 3.12, numpy 2+, the repository requirements and requests. From the ro
     python "$H/provenance.py" /data/train /data/test /data/o4.hdf
     python "$H/run.py" freeze /data/train /data/o4.hdf
     python "$H/run.py" evaluate /data/test /data/o4.hdf --digest PRINTED_LOCK_SHA256
+    python "$H/sensitivity.py" /data/test /data/o4.hdf
     python -m pytest -q
 
 The public indexes contain expected MD5s. HTTP range extraction compares GWTC-6 chirp arrays to the archived values, with hashes for the derived arrays. It does not validate every byte of every PE HDF5 file. CI runs offline tests and the KDE reproduction only.
