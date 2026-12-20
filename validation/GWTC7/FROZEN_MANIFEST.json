@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-20T10:03:09.972164+00:00",
+  "base": "1be92e5d5ddecfa20436a29bbef0d9304a126a31",
+  "sha256": {
+    "requirements.txt": "9aadd41474ea4304c324d6714f1546639b5ae7e2f9ea4e7ab5007d5ee56f0b06",
+    "scripts/build_gwtc_table.py": "e37594603dead966481df0f4e90370b60c5c256510c19b3bd7dc39c913acdad9",
+    "scripts/evaluate_future_gwtc.py": "01705bc9196153bce1d285754624f536507ab9bc16b46cab82411a391893fa53",
+    "scripts/gwtc_hierarchical_fixed_mode.py": "ce7ad074252d2580093b0b2de946d367ed2b0414bcf3bd58ad5ec15dec1c8600",
+    "scripts/gwtc_structured_null.py": "0d84378d3e17c780cca2eb761afe1fc8a8200328e2711992c90a9111e06bd128",
+    "scripts/gwtc_unbinned_kde.py": "f45b46bac1ca4025c88dba840f399686b37c8a1cb0a64c0e50a34acb6282181b",
+    "tests/test_gwtc7.py": "6a2810206d163b891e5b1ee40a3941b528c793733529683073dc98b40b8ec668",
+    "validation/GWTC6_20261217/data/gwtc6_cumulative_clean.csv": "39c9603c5df14076f6b3a9c74400c217663e685c5706f77fcd1d4713a5bbed71",
+    "validation/GWTC6_20261217/data/raw/gwosc_allevents_raw.json": "d1d5ad8caf6911bd0615e1d920bc9852665adb63f14b4d602694adbab912f63f",
+    "validation/GWTC6_20261217/frozen_inputs/protocols/future_gwtc_v1.json": "9bc5c9791a5fe2b5ecabe778972b3d90331375017432a7331409f407cf054ddc",
+    "validation/GWTC6_20261217/frozen_inputs/tables/gwtc_events_clean.csv": "2e856c7ff99fc081a02ff3a854f21b2cdab6eb2a1c1a7160071b062d67453ac1",
+    "validation/GWTC6_20261217/frozen_inputs/tables/gwtc_frozen_mode.json": "d9cd1fae26ba3aa49b3bd46addecddd9e1bc882e4f4032cc0d9073da10d90336",
+    "validation/GWTC6_20261217/frozen_inputs/tables/gwtc_holdout_manifest.csv": "90e3ae250f078396d7676cc2abe6169ca06cd7d7d9cea95aaaf5464a1ec43bf7",
+    "validation/GWTC6_20261217/frozen_inputs/tables/gwtc_v3_frozen_unbinned_kde_mode.json": "978fe482d4a00ae5c577adb83fd444721bcd9de83692cba4aced0e2cab39904b",
+    "validation/GWTC6_20261217/frozen_inputs/tables/gwtc_v4_frozen_structured_null.json": "694480017262182d8825fc479b3df1a8a87d97955ad9466730031bf7a6ea9585",
+    "validation/GWTC6_20261217/results/gwtc6_included_events.json": "db516791327c3dd50947b9aa6cc56ff32d5b74a1c0406c82f0f669daf5343938",
+    "validation/GWTC7/POWER_FORECAST.md": "d8c7f2ea93ae9cd104d0126a2649e9d855215c5219c33be7e6ac95435c6eff52",
+    "validation/GWTC7/PROTOCOL.md": "7bbda2eed1a5c6fc07490e44176e15a3a4898a205198946c1be6ea80a29e5a5f",
+    "validation/GWTC7/REPRODUCTION.json": "f7548ebb34a5f9ba522508e404e2783a5257a9408a99c4231bb503af76c180f6",
+    "validation/GWTC7/calibration.py": "b7be4ffdd2df69543fa2d0f8f64376c9dc778298f589cfd2b573278cf62193fa",
+    "validation/GWTC7/run.py": "a4b52a5ad3a0ffa01aad210e980c3ae6dcd24a37b5492b3197db449ecf8fa6fb"
+  }
+}

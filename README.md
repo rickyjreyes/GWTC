@@ -167,3 +167,9 @@ The following records describe the October 15 status, superseded for future-rele
 ### GWTC #18 — official, non-scoring release-index audit
 
 Download the current [GWOSC catalog-index JSON](https://gwosc.org/api/v2/catalogs?format=json) and run `scripts/audit_official_future_catalog_index.py` as documented in [FUTURE_REPLICATION](docs/FUTURE_REPLICATION.md). The raw snapshot is checksum-recorded. This does not score a new event, establish chronology automatically or supersede the locked future experiment. As of the October 15 check the official index contains no numbered post-GWTC-5.0 release, so #18 remains externally blocked.
+
+## GWTC-7 prospective protocol
+
+[Protocol and execution](validation/GWTC7/PROTOCOL.md) · [Power forecast](validation/GWTC7/POWER_FORECAST.md) · [Historical checks](validation/GWTC7/REPRODUCTION.json)
+
+No GWTC-7 result is reported. The WCT-motivated log-domain residual is a diagnostic of a specified reference density. It does not prove WCT and does not replace LVK population inference.
