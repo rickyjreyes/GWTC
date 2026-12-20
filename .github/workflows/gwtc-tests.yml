@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/**"
       - "tests/**"
+      - "validation/GWTC7/**"
       - "protocols/**"
       - "requirements.txt"
       - ".github/workflows/gwtc-tests.yml"

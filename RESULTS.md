@@ -337,3 +337,6 @@ that ambiguity.
 The historical aggregate, V1 fixed holdout, V3 unbinned robustness result, and
 V4 structured-null pass should therefore be reported separately rather than
 compressed into one verdict label.
+## GWTC-7 status
+
+Awaiting independent release evaluation. The [historical calibration](validation/GWTC7/REPRODUCTION.json) uses frozen future-protocol arithmetic on GWTC-5, GWTC-6 and their retrospective pool in that order. No changes to earlier verdicts.
