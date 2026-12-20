@@ -1,0 +1,43 @@
+{
+  "sha256": "46fb35951d288e442670b299791f77676959106e05f552a7b2685f2219832de6",
+  "stored": 4404136,
+  "total_generated": 1252099745,
+  "pe_output": false,
+  "pycbc_p_astro": false,
+  "windows": [
+    {
+      "begin": 1396796418,
+      "end": 1422118818,
+      "stored": 1643854,
+      "far": 508739,
+      "proxy": 493328,
+      "far_pycbc_no_visible_pastro": 15310,
+      "unknown_sha256": "b8609a91da7bf51d9d57db4a595aa5a6c026769fdbc740663518f74c44f595a4",
+      "sha256": "a178bcb7bf7c82f41ab42dd3cfa268dced886221176bb901303db129609049a7",
+      "zero_spin_weight": 2565,
+      "spin_ratio_quantiles": [
+        0.0,
+        0.64249637877474,
+        5.409783133467221,
+        30.97816458505915
+      ]
+    },
+    {
+      "begin": 1422118818,
+      "end": 1447516818,
+      "stored": 1450052,
+      "far": 412687,
+      "proxy": 401887,
+      "far_pycbc_no_visible_pastro": 10723,
+      "unknown_sha256": "f0d6fcc7a80b34a75345446b91164d0fa3f935da280064dab03075853981f3b0",
+      "sha256": "dff58100725631c06d5667a171d3408a560e2966577edda0727999d697d8e80b",
+      "zero_spin_weight": 1981,
+      "spin_ratio_quantiles": [
+        0.0,
+        0.6413982182979441,
+        5.403188301603603,
+        32.41177505145612
+      ]
+    }
+  ]
+}

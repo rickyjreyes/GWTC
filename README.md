@@ -180,3 +180,5 @@ Any physical interpretation requires independent confirmation.
 [Hierarchical validation report](research/hierarchy/HIERARCHICAL_VALIDATION_REPORT.md) · [Supplementary GWTC-7 gates](research/hierarchy/GWTC7_PREREGISTRATION.md)
 
 The historical mixed-population comparisons are exploratory and incomplete. They leave the original prediction, cohort, significance and registration unchanged.
+
+The [historical null calibration](research/hierarchy/HIERARCHICAL_NULL_CALIBRATION.md) reproduces the original result and identifies a mismatch between search cuts and the published event roster. All three population gains remain uncalibrated. See the [171-event evidence audit](research/hierarchy/CUMULATIVE_POPULATION_VALIDATION.md), [independent power scenarios](research/hierarchy/HIERARCHICAL_POWER_FORECAST.md) and [reproduction instructions](research/hierarchy/REPRODUCE_CALIBRATION.md).

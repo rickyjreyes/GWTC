@@ -1,0 +1,59 @@
+{
+  "analysis": "historical",
+  "pooled_status": "INCOMPLETE",
+  "pooled_additional_blocker": "no replayable historical model selection procedure",
+  "planned_seed": 20261220,
+  "family_alpha": 0.008333333333333333,
+  "family_five_sigma": 4.7775261980000004e-08,
+  "simultaneous_error_per_contrast": 0.0016666666666666668,
+  "fixed_budget": 200000,
+  "zero_hit_upper_at_budget": 3.5449755620825315e-05,
+  "zero_hit_trials_for_family_five": 148404768,
+  "families": {
+    "PLPeak": {
+      "observed_T6": 1.78447265680256,
+      "matched_trials": 0,
+      "status": "INCOMPLETE",
+      "reason": [
+        "no validated BBH/NSBH joint population and support proof",
+        "no audited publication, veto and contamination model",
+        "no validated end-to-end measurement generator or coverage test",
+        "official roster disagrees with search proxy for GW250210_123213, GW250206_212530",
+        "campaign has no PE response for recovered sources",
+        "missing PyCBC astrophysical probability",
+        "no common precessing spin proposal across event posteriors",
+        "BBH-only zero empirical support"
+      ]
+    },
+    "multi": {
+      "observed_T6": 5.03791628942122,
+      "matched_trials": 0,
+      "status": "INCOMPLETE",
+      "reason": [
+        "no validated BBH/NSBH joint population and support proof",
+        "no audited publication, veto and contamination model",
+        "no validated end-to-end measurement generator or coverage test",
+        "official roster disagrees with search proxy for GW250210_123213, GW250206_212530",
+        "campaign has no PE response for recovered sources",
+        "missing PyCBC astrophysical probability",
+        "no common precessing spin proposal across event posteriors",
+        "BBH-only zero empirical support"
+      ]
+    },
+    "spline": {
+      "observed_T6": 3.87013950732126,
+      "matched_trials": 0,
+      "status": "INCOMPLETE",
+      "reason": [
+        "no validated BBH/NSBH joint population and support proof",
+        "no audited publication, veto and contamination model",
+        "no validated end-to-end measurement generator or coverage test",
+        "official roster disagrees with search proxy for GW250210_123213, GW250206_212530",
+        "campaign has no PE response for recovered sources",
+        "missing PyCBC astrophysical probability",
+        "no common precessing spin proposal across event posteriors",
+        "BBH-only zero empirical support"
+      ]
+    }
+  }
+}
