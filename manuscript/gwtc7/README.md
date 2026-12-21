@@ -1,4 +1,4 @@
-# A 1.911-Fold Mass Ladder in Gravitational-Wave Chirp Masses: Prospective Validation in GWTC-6 and a Frozen GWTC-7 Prediction
+# A 1.911-Fold Log-Periodic Recurrence in Gravitational-Wave Chirp Masses: Prospective Validation in GWTC-6 and a Frozen GWTC-7 Prediction
 
 Richard J. Reyes · GWTC-7 prediction paper · December 21, 2026 · 27 pages
 
