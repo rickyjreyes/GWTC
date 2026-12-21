@@ -1,6 +1,6 @@
-# Final manuscript revision (2026-12-20)
+# Release history: December 21, 2026
 
-Status: proposed unpublished revision, awaiting author approval. Original title and author Richard J. Reyes retained.
+December 20 preparation notes for the December 21, 2026 release. Author: Richard J. Reyes. The new release title is Log-Periodic Structure in the GWTC Chirp-Mass Distribution: Prospective Validation and a Frozen GWTC-7 Prediction. PDF synchronization with the new title and date is pending; historical build notes below refer to earlier source states.
 
 - Adapted the author's editable LaTeX illustrated manuscript, preserving its original V2/V3 methods, results and historical provenance. Replaced obsolete future-test plans with the completed V4 GWTC-6 test, later numerical calibration, retrospective cumulative result, and registered GWTC-7 protocol and forecasts.
 - Updated abstract, data chronology, interpretation, limitations, conclusion and bibliography. Corrected historical-blindness language and the Li/Huggins bibliographic attribution. Added the explicit WCT motivation citation.
