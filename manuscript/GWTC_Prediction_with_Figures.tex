@@ -217,8 +217,7 @@ earlier WCT neutrino, collider and atomic-line manuscripts explicitly
 introduce the log-periodic ansatz, its scale-coordinate transformation,
 the harmonic log-link and active-domain winding
 \cite{WCTJUNO,WCTLHC,WCTWinding,WCTNIST}. This paper adapts that
-equation family to gravitational-wave chirp masses. The following
-section establishes the mathematical provenance of the statistical model.
+equation family to gravitational-wave chirp masses.
 
 The central empirical question is whether the residual predicts held-out
 data. GWTC-5 served as historical holdout and robustness evidence, while
@@ -308,8 +307,6 @@ repeats under the mass rescaling
 \frac{M_c'}{M_c}=\exp(2\pi/k),
 \qquad g(x+2\pi/k)=g(x).
 \end{equation}
-This is an identity of the selected harmonic.
-
 The provenance is therefore specific: the log-harmonic and winding
 equations were introduced in the author's earlier WCT spectral work,
 and the GWTC likelihood follows by adapting the harmonic log-link
@@ -346,8 +343,7 @@ A successful result does \emph{not} by itself demonstrate that
 
 \end{enumerate}
 
-This distinction is retained throughout the paper. The fixed V4 test on
-GWTC-6 is a prospective assessment against the declared KDE.
+This distinction is retained throughout the paper.
 
 % ============================================================
 \section{Data}
@@ -446,7 +442,7 @@ These artifacts were frozen before the strict V2 holdout evaluator was run. GWTC
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\linewidth]{publication_protocol.pdf}
-\caption{Strict frozen holdout protocol. Original V2/V3 training-only pipeline. This schematic illustrates the model-fitting protocol.}
+\caption{Strict frozen holdout protocol. Original V2/V3 training-only pipeline.}
 \label{fig:frozen-protocol}
 \end{figure}
 
@@ -978,7 +974,6 @@ Thus the two methods differ by only about \(2\%\) in their selected
 log-frequency despite replacing both the smooth-background representation
 and the likelihood construction.
 
-Both procedures use the same training data and evaluation sample.
 
 
 \begin{figure}[htbp]
@@ -990,8 +985,7 @@ Both procedures use the same training data and evaluation sample.
 
 % ============================================================
 \section{Frozen V4 model and historical GWTC-5 evidence}
-The training-selected modes lie near $k=9.7$, with approximately 6.8--6.9 cycles
-over the original window. The earlier nominal frequency interval
+The earlier nominal frequency interval
 $9.5\le k\le10.0$ describes the historical prediction. The actual
 prospective likelihood uses the single frozen value $k=9.7$ and fixed
 coefficients, without scanning the interval.
@@ -1015,16 +1009,13 @@ convention. The fixed-model statistic for $N$ eligible events is
 \begin{equation}\label{eq:fixedT}
 T=2\sum_{i=1}^N[g(x_i)-\ln Z].
 \end{equation}
-The null is $N$ independent draws from the specified KDE, conditional on
-sample size. The upper-tail probability of $T$ is calibrated directly,
+The upper-tail probability of $T$ is calibrated directly,
 rather than using $\sqrt{T}$ as a significance.
 
 On the 104 historical GWTC-5 events, $T=9.950185579607101$.
 The refined calibration reported below gives $p=0.000727351948265963$
 and one-sided nominal $3.184\sigma$. GWTC-5 was inspected before the
-V4 freeze in commit \texttt{a4dd49d} (PR 7, August 26, 2026). The V4
-structured scenarios in Fig.~\ref{fig:v4-structured-nulls} are historical
-robustness checks.
+V4 freeze in commit \texttt{a4dd49d} (PR 7, August 26, 2026).
 
 \begin{figure}[htbp]
 \centering
@@ -1079,7 +1070,7 @@ A descriptive post-score refit of amplitude and phase at fixed $k=9.7$
 gave $A\simeq0.417$ and $\phi\simeq1.078$ rad, a signed difference
 of about $-0.020$ rad. The bootstrap interval for the phase difference
 was $[-0.45,0.38]$ rad at 68\% and $[-0.98,0.85]$ rad at 95\%.
-The close central phase is compatible with the prediction. The refit
+The refit
 did not enter the verdict. The observed $T/N\simeq0.082$ is positive.
 The predeclared V4 scenarios at $\gamma=0,1.5,2.5$ gave $p=0.0316,0.0030,0.0044$.
 The V3 diagnostic gave $p=0.0080$ and the binned diagnostic $p=0.0029$.
@@ -1095,7 +1086,7 @@ single-event score distribution. Raising the zero-padded characteristic
 function to the $N$th power and inverting by FFT gives the sum distribution.
 Bounds are obtained by shifting the threshold by $N$ half-bin widths
 in both directions. The historical fine and coarse resolutions are
-32768 and 8192 intervals. The numerical guard of $10^{-12}$ is empirical.
+32768 and 8192 intervals.
 
 \begin{table}[htbp]
 \centering\small
@@ -1114,8 +1105,7 @@ Pooled historical &171&15.45210850804104&$3.82724\times10^{-5}$ (3.955)\\
 
 \begin{table}[htbp]
 \centering\small
-\caption{Existing discretization brackets. Bounds concern numerical
-rounding under the specified KDE.}
+\caption{Existing discretization brackets.}
 \begin{tabular}{lcc}
 \toprule
 Cohort & 32768-bin bracket & 8192-bin bracket\\
@@ -1149,9 +1139,7 @@ Pooled &40/1000000&0.00004100&$[0.00002858,0.00005447]$\\
 
 The refined $2.344\sigma$ result replaces neither the original
 registered Monte Carlo receipt nor its verdict. It specifies the same
-upper tail more precisely. The pooled $3.955\sigma$ value describes
-the combined 171-event statistic under the frozen KDE. The million-trial check is compatible with the
-fine-grid estimate. All figures and calculations in this section come from
+upper tail more precisely. All figures and calculations in this section come from
 \href{https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/REPRODUCTION.json}{REPRODUCTION.json}
 and the original report.
 
@@ -1181,9 +1169,7 @@ resolution, and nested $5\sigma$ threshold
 $p\le2.866515718791933\times10^{-7}$, requiring independent reproduction.
 The prospective calibration uses 16384 intervals with an 8192 interval
 cross-check. The secondary endpoint adds the historical fixed scores from
-104 and 67 events to the primary sample. Only the primary endpoint can reject.
-No alpha is allocated to the secondary endpoint or diagnostics. The
-registered sensitivity analyses do not alter either endpoint.
+104 and 67 events to the primary sample.
 
 The registered protocol requires an independent custodian to archive the
 complete source JSON and official roster after publication, verify
@@ -1228,8 +1214,7 @@ archives exclusively.
 The fixed V4 test passed its preregistered GWTC-6 KDE criterion on
 67 previously unseen eligible events, with original one-sided
 $2.391\sigma$ and refined $2.344\sigma$ significance under the same
-specified null. The combined 171-event value is nominal
-$3.955\sigma$. The tested functional form follows the author's earlier WCT
+specified null. The tested functional form follows the author's earlier WCT
 log-periodic spectral equations, with its numerical parameters fixed
 empirically. The registered GWTC-7 primary test is unchanged,
 and its outcome, including a negative or inconclusive result,
