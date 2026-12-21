@@ -107,7 +107,7 @@ Independent Researcher
 Original manuscript: August 26, 2026\\
 First Zenodo release: August 27, 2026\\
 Illustrated revision: September 2, 2026\\
-Current manuscript revision: December 20, 2026 (unpublished)\\
+Current manuscript revision: December 21, 2026 (unpublished)\\
 \href{https://doi.org/10.5281/zenodo.22118639}{Original DOI: 10.5281/zenodo.22118639}
 \quad \href{https://doi.org/10.5281/zenodo.22256802}{Illustrated version}
 
@@ -321,6 +321,27 @@ $k=9.7$, amplitude, phase and baseline were determined empirically
 and frozen as described below.
 
 % ============================================================
+
+The effect of the logarithmic coordinate on the observed residual geometry is
+illustrated in Fig.~\ref{fig:gwtc-warp}. The corresponding helix and its phase
+projection are shown in Appendix~\ref{sec:visual-supplement}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{gwtc_chirp_to_wave.pdf}
+\caption{Linear-to-logarithmic coordinate transformation of the displayed
+chirp-mass density ratio. (a) The same empirical ratio is drawn along a
+continuous Box--Cox coordinate warp between linear mass (back) and log
+mass (front), with teal lines at the frozen crests. (b) The front edge is
+shown against the frozen model. The orange curve uses all 171 historical
+GWTC-5 and prospective GWTC-6 masses with a display-only Gaussian bandwidth
+of 0.075 in natural log mass. The frozen model and baseline densities are
+smoothed by the same display kernel. No parameters or likelihood scores
+are estimated from this smoothed representation.}
+\label{fig:gwtc-warp}
+\end{figure}
+
+
 \section{Scope of the Claim}
 % ============================================================
 
@@ -966,12 +987,7 @@ and the likelihood construction.
 
 
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\linewidth]{publication_cross_method_frequency.pdf}
-\caption{Cross-method frequency agreement. The binned polynomial-Poisson analysis selects $k_\star^{\rm V2}=9.6023$ and the unbinned KDE analysis selects $k_\star^{\rm V3}=9.7941$. Both lie inside the prospective interval centered on $k_{\rm pred}=9.7$.}
-\label{fig:cross-method-frequency}
-\end{figure}
+
 
 % ============================================================
 \section{Frozen V4 model and historical GWTC-5 evidence}
@@ -1067,6 +1083,43 @@ The refit
 did not enter the verdict. The observed $T/N\simeq0.082$ is positive.
 The predeclared V4 scenarios at $\gamma=0,1.5,2.5$ gave $p=0.0316,0.0030,0.0044$.
 The V3 diagnostic gave $p=0.0080$ and the binned diagnostic $p=0.0029$.
+
+
+Figure~\ref{fig:gwtc-posterior-curtain} shows the 67 event-level chirp-mass
+posteriors against the frozen recurrence crests. Figure~\ref{fig:gwtc-needle}
+shows the fixed coefficient pair on three likelihood landscapes, using
+the same KDE and frequency for each sample.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{gwtc_posterior_curtain.pdf}
+\caption{Posterior curtain for the 67 eligible GWTC-6 compact-binary
+events in merger-date order, earliest at the top. Each ridge is constructed
+from the archived source-frame chirp-mass posterior samples in natural
+log mass, smoothed by a Gaussian of width 0.025 for display and normalized
+to equal peak height. The ridge color encodes the posterior mean
+$\cos(kx-\phi)$, and short black strokes mark the mass point estimates
+used in the registered test. Teal vertical lines mark predicted modulation
+crests (solar masses). The posterior shapes are illustrative of
+measurement uncertainty; the registered statistic uses the point estimates.}
+\label{fig:gwtc-posterior-curtain}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\linewidth]{gwtc_three_catalogs.pdf}
+\caption{The same frozen coefficient pair across the training sample,
+historical GWTC-5 holdout, and prospective GWTC-6 sample. Each panel
+evaluates the two-coefficient likelihood at the fixed frequency $k=9.7$
+with the archived V3 KDE. The teal point and dashed guide identify
+$(a,b)$ fixed in V4; the triangle in GWTC-6 marks the archived descriptive
+refit. Blue shading increases with the likelihood ratio. The gray line
+marks $T=0$ and the orange contour is 2.30 below the grid maximum
+(an approximate two-parameter likelihood contour, not an exact
+confidence region). The GWTC-6 refit and this visualization do not
+enter the frozen test.}
+\label{fig:gwtc-needle}
+\end{figure}
 
 \section{Refined numerical calibration and cumulative evidence}
 \label{sec:calibration}
@@ -1191,9 +1244,31 @@ in \href{https://github.com/rickyjreyes/GWTC/pull/34}{PR 34} and
 \href{https://github.com/rickyjreyes/GWTC/pull/35}{PR 35}.
 The prospective GWTC-7 endpoint retains its original frozen parameters.
 
+
+Figure~\ref{fig:gwtc-accumulation} connects these calibrations to the
+event-by-event cumulative frozen likelihood score.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{gwtc_accumulation.pdf}
+\caption{Accumulation of the frozen V4 statistic across 344 unique events.
+(a) The running score follows primary catalog order and merger date within
+each catalog. The blue band is the central 95\% interval under the
+specified fixed KDE for each sample size, and dotted or dashed curves
+mark reference one-sided significance thresholds from rounded-grid
+convolution. These are pointwise reference distributions.
+(b) The all-event fixed reference, Tier A and Tier B conditional
+calibrations and independent GWTC-6 result, with approximate
+Monte Carlo intervals for A and B. The three all-event estimates include
+training events and condition on the selected frequency; full historical
+selection calibration remains unresolved. The prospective point uses
+the refined KDE tail.}
+\label{fig:gwtc-accumulation}
+\end{figure}
+
+\clearpage
 \section{GWTC-7 prospective prediction}
-The registered protocol is fixed in PR 26, which was merged, and
-registration commit
+The registered protocol is fixed in merged PR 26.
 \hashline{Registration commit}{cbbb26c6695309109a1565c2bd1e8bc88826b190}
 \hashline{Manifest SHA-256}{aced671f0e678243fd89f596cc5acdb83179ba801282182d8a9c7c44f5bf3b48}
 The publication record is in the
@@ -1218,6 +1293,11 @@ $p\le2.866515718791933\times10^{-7}$, requiring independent reproduction.
 The prospective calibration uses 16384 intervals with an 8192 interval
 cross-check. The secondary endpoint adds the historical fixed scores from
 104 and 67 events to the primary sample.
+
+
+The registered forecast is illustrated in Fig.~\ref{fig:gwtc-two-futures}
+in Appendix~\ref{sec:visual-supplement}. It preserves the original
+GWTC-7-only test and power scenarios.
 
 \section{Robustness checks and open tests}
 \begin{itemize}
@@ -1260,8 +1340,9 @@ The \href{https://github.com/rickyjreyes/GWTC}{public repository}
 archives historical snapshots, the declared protocol, event ledger, fixed
 model, implementation and outputs. The December 18 validation receipt
 and its checksums are in \path{validation/GWTC6_20261217/}.
-The original historical artifacts remain identifiable through the
-following hashes.
+The figures use archived inputs and calibration receipts; see
+\path{manuscript/render_scientific_figures.py} and
+\path{scientific_figure_receipt.json}. Historical artifact hashes follow.
 \hashline{V2 holdout result}{92a3c11ba20777b78050bfe2abd9a71d39c64160f3d9cbc96297a8a5a8c0f64e}
 \hashline{V3 frozen model}{978fe482d4a00ae5c577adb83fd444721bcd9de83692cba4aced0e2cab39904b}
 \hashline{V3 holdout result}{80ca19b5c4671f712e56191bef1d67261b42308d6ffb79f4db88dd3983e5ba71}
@@ -1286,12 +1367,47 @@ any single event removed. Across 344 unique events, every catalog subset contrib
 to the frozen likelihood ratio. Conditional refitting yields
 $5.229\sigma$ at fixed frequency and bandwidth and $4.761\sigma$
 with bandwidth reselection under the KDE null.
-The registered GWTC-7 primary test is unchanged.
-The evidence warrants further independent testing when the
-official catalog becomes available.
+The unchanged GWTC-7 primary test provides the next independent test.
 
 \appendix
 \clearpage
+
+\section{Supplementary visualizations}
+\label{sec:visual-supplement}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{gwtc_helix.pdf}
+\caption{Geometric representation of the frozen log-periodic model.
+The helix uses angle $kx-\phi$ and height $x=\ln(M_c/M_\odot)$.
+Each full revolution multiplies chirp mass by
+$\exp(2\pi/9.7)=1.9112377$. Dots on the helix use the observed point
+estimates for all 344 events. At right, the wrapped Gaussian-KDE phase
+density and frozen tilted density are shown in units of the uniform
+circular density. Outer markers are GWTC-5 and GWTC-6 event phases
+(blue and orange respectively).}
+\label{fig:gwtc-helix}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{gwtc_two_futures.pdf}
+\caption{Hypothetical GWTC-7 power under the registered KDE generator
+and frozen alternative. (a) Median and central 95\% pointwise
+intervals of the new-catalog statistic, computed by the registered
+rounded-score convolution at 4096 intervals. The sole observed
+marker is the GWTC-6 reference. The pass curve enforces both
+$T>0$ and a one-sided $p<0.05$; the registered decision also requires
+numerical interval resolution. (b) Power under the frozen alternative
+(solid) and the registered GWTC-6 attenuation mixture (dashed).
+The $3\sigma$ and $5\sigma$ curves refer to the tail thresholds
+alone, as in the registered forecast; a formal pass also requires
+positive $T$. No future observations are plotted.}
+\label{fig:gwtc-two-futures}
+\end{figure}
+
+\clearpage
+
 \section{Registered GWTC-7 input inventory}
 The pinned \href{https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/FROZEN_MANIFEST.json}{FROZEN\_MANIFEST.json}
 contains all per-file SHA-256 hashes.

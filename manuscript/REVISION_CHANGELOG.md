@@ -37,3 +37,36 @@ pdflatex -interaction=nonstopmode -halt-on-error GWTC_Prediction_with_Figures.te
 The usual TeX Live LaTeX distribution with AMS, geometry, graphics, hyperref, xurl, seqsplit, microtype and enumitem packages suffices. The included figure PDFs are format conversions only; the GWTC-6 image is referenced from the existing validation directory. The PDF was actually compiled twice in TeX Live pdfTeX 1.40.26 using a locally initialized LaTeX format and AMS font map due to the execution environment's missing format cache. No unresolved references, overfull boxes or compilation errors in the final log. The compiled PDF was rendered and reviewed for layout. The PDF can be uploaded to Zenodo after author approval; source is included for journal typesetting.
 
 Scientific regression tests were intentionally not run under the no-new-calibration/no-simulation instruction. The PR changes only `manuscript/` so the repository's existing paths-filtered scientific CI does not trigger. The 21 registered inputs and pinned manifest passed separate byte-level verification (see claim verification).
+
+## December 21, 2026: publication figures
+
+Added six scientific redraws of the supplied illustrations, with the original
+WebP files preserved byte-for-byte in `figures/outreach/`. Four redraws appear
+in the main paper and two in Appendix A. The existing cross-method frequency
+figure was removed from the layout because the values are retained in the
+text and table. The source asset remains in the repository.
+
+| Main / supplement | Figure | Content |
+|---|---|---|
+| Main | 1 | Linear-to-log mass coordinate warp and density ratio |
+| Main | 7 | Posterior curtain from all 67 GWTC-6 event posteriors |
+| Main | 8 | Three fixed-frequency coefficient likelihood landscapes |
+| Main | 9 | 344-event score accumulation and calibrated reference values |
+| Supplement | 10 | Log-mass helix and phase projection |
+| Supplement | 11 | Registered GWTC-7 hypothetical power scenarios |
+
+The six new PDFs are generated from archived inputs with
+`python manuscript/render_scientific_figures.py` from the repository root.
+The supplied originals, the deterministic renderer and the provenance
+receipt are retained together. The renderer requires the repository's
+existing NumPy, SciPy, pandas and Matplotlib dependencies. The contour
+panels use top-down likelihood views for legibility in print.
+No new frequency selection, parameter fit, Monte Carlo simulation,
+catalog retrieval or primary test is performed. The display-only smoothing,
+likelihood grids and rounded-convolution plots do not enter any registered
+decision. See `CLAIM_VERIFICATION.md` for underlying numerical sources.
+
+Only files under `manuscript/` were changed; the 21 registered file hashes
+and the manifest match both the original registration and current main.
+The final PDF was compiled twice and its 26 pages reviewed visually.
+The December 20 build notes above describe the previous revision.

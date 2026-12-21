@@ -90,3 +90,27 @@ These documents all predate the original GWTC manuscript. Publication record dat
 The paper adopts the sine/cosine form of the NIST equation (13), not its printed phase-sign convention in equations (14)-(15). GWTC V4 retains its own exact frozen convention, phi = atan2(b,a) for cos(kx - phi). The original GWTC introduction's plus-sign convention is explained explicitly. No parameters or effects have been transferred between experiments.
 
 The equation lineage establishes the pre-existing functional hypothesis and algebraic normalization, not a first-principles prediction of the selected frequency or phase. The audited source [SPECTRAL_OBSERVABLE_MAPPING.md](https://github.com/rickyjreyes/geometry_of_resonance/blob/9c7664fe468c5081e7028a4b94bcacff35cee5e0/docs/SPECTRAL_OBSERVABLE_MAPPING.md) documents the missing physical forward map. The primary result, prospective protocol and all 21 registered input checksums are unchanged.
+
+## December 21, 2026: publication figure provenance
+
+The renderer checks the pinned manifest, sample identities and counts
+(173 training, 104 historical, 67 prospective; 344 unique), frozen score
+ledger and posterior receipts. The exact numeric and source-hash record
+is `manuscript/figures/scientific_figure_receipt.json`.
+
+| Manuscript figure | Archived source / verified content |
+|---|---|
+| 1 | Frozen V3 KDE, V4 exponential tilt and 171 GWTC-5/6 point estimates. Common display smoothing only; coordinate warp does not change the density ratio. |
+| 7 | `validation/GWTC6_20261217/results/gwtc6_pe_chirp_mass_source.npz` and its retrieval receipts. All 67 event IDs and sample lengths match; 1,084,388 archived posterior draws. Peak heights are normalized for display. |
+| 8 | Three samples and fixed KDE normalizer, same frozen coefficient pair and frequency. The GWTC-6 descriptive refit is read from the archived supplementary JSON. Contour is a likelihood-level illustration, not exact confidence coverage. |
+| 9 | Frozen per-event scores and extracted archived Tier A/B results in `accumulation_source.json`. The seven catalog totals sum to 27.7493742549078; the source commit and full JSON hash are recorded. The reference bands are pointwise fixed-KDE distributions, not sequential stopping boundaries. |
+| 10 | All 344 unique point estimates, frozen KDE and V4 tilt; angular period 2π and log-mass period 0.6477510625958337, mass ratio 1.911237738099027. |
+| 11 | Registered `POWER_FORECAST.md` and frozen convolution engine. The display uses 4096 grid intervals and the original full-strength and attenuation mixture scenarios. Forecast values at 67 and 104 events agree with the archived reference to plotting precision. No future observations. |
+
+All six supplied outreach WebPs match the byte-level hashes listed in
+the receipt. The cumulative calibration source hash matches the original
+file in the pinned main commit `d1750063b1f697c1dfaff0c524fc0595c15c4ff3`.
+The manifest digest remains
+`aced671f0e678243fd89f596cc5acdb83179ba801282182d8a9c7c44f5bf3b48`.
+All 21 registered inputs match the pinned checksums, the registration
+commit and current main. These checks do not create a new scientific test.
