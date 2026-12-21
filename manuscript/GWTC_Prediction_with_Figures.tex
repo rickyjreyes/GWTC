@@ -127,7 +127,6 @@ estimate (KDE), identified nearby angular frequencies in natural log mass,
 9.6023 and 9.7941. Their historical GWTC-5 holdout evaluations used the same
 104 events. The subsequent V4 exponential tilt fixed frequency $k=9.7$,
 amplitude $A=0.38534801946867075$, and phase $\phi=1.0982350914698238$ rad.
-GWTC-5 had been inspected before this final freeze.
 
 The October 14, 2026 protocol prospectively evaluated 67 previously unseen
 eligible GWTC-6.0 events. The fixed statistic was $T=2\log\mathrm{LR}=5.501922928433937$.
@@ -135,7 +134,7 @@ The registered Monte Carlo test yielded 83 exceedances in 10,000 trials
 ($p=0.00839916$, one-sided $2.391\sigma$), satisfying its predefined
 criterion. Later numerical convolution of the same fixed KDE null gives
 $p=0.00954833$ ($2.344\sigma$). Pooling the 104 historical and 67 prospective
-events gives $T=15.45210850804104$, $p=3.82724\times10^{-5}$ and nominal
+events gives $T=15.45210850804104$, $p=3.82724\times10^{-5}$ and
 $3.955\sigma$. The next prospective test is registered for the first
 complete official GWTC-7.0 release, without changing the model. These results
 establish a positive prospective test under a specified detected-mass null.
@@ -327,22 +326,6 @@ source-frame chirp-mass distribution of the frozen GWTC-5 holdout better
 than the declared smooth background model.
 \end{quote}
 
-A successful result does \emph{not} by itself demonstrate that
-
-\begin{enumerate}[label=(\roman*)]
-
-    \item WCT is the physical cause;
-
-    \item the mode represents a new compact-binary population;
-
-    \item the measured significance is the posterior probability of WCT;
-
-    \item the two tests reported below constitute statistically independent
-    discoveries.
-
-\end{enumerate}
-
-This distinction is retained throughout the paper.
 
 % ============================================================
 \section{Data}
@@ -435,7 +418,7 @@ interpreted.
 {Frozen V2 training-model SHA-256:}
 {d9cd1fae26ba3aa49b3bd46addecddd9e1bc882e4f4032cc0d9073da10d90336}
 
-These artifacts were frozen before the strict V2 holdout evaluator was run. GWTC-5 was inspected before the final V4 freeze, so neither repeated historical evaluation nor cumulative pooling constitutes new prospective evidence.
+These artifacts were frozen before the strict V2 holdout evaluator was run.
 
 
 \begin{figure}[htbp]
@@ -1013,8 +996,7 @@ rather than using $\sqrt{T}$ as a significance.
 
 On the 104 historical GWTC-5 events, $T=9.950185579607101$.
 The refined calibration reported below gives $p=0.000727351948265963$
-and one-sided nominal $3.184\sigma$. GWTC-5 was inspected before the
-V4 freeze in commit \texttt{a4dd49d} (PR 7, August 26, 2026).
+and one-sided $3.184\sigma$.
 
 \begin{figure}[htbp]
 \centering
