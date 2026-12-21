@@ -1,0 +1,106 @@
+{
+  "source_commit": "d1750063b1f697c1dfaff0c524fc0595c15c4ff3",
+  "source_path": "research/selection_adjusted_significance/results.json",
+  "source_sha256": "4fbd0b34b1fbf8186715cb3da044972b2a2a1b6639a545695b2dcf425a6fe73a",
+  "ledger": [
+    {
+      "catalog": "GWTC-1-confident",
+      "n": 1,
+      "T": 0.5537519951258881
+    },
+    {
+      "catalog": "GWTC-2.1-confident",
+      "n": 40,
+      "T": 2.0051130346030073
+    },
+    {
+      "catalog": "IAS-O3a",
+      "n": 10,
+      "T": 1.5831304021518244
+    },
+    {
+      "catalog": "GWTC-3-confident",
+      "n": 34,
+      "T": 6.733105348719201
+    },
+    {
+      "catalog": "GWTC-4.1",
+      "n": 88,
+      "T": 1.4221649662668767
+    },
+    {
+      "catalog": "GWTC-5.0",
+      "n": 104,
+      "T": 9.950185579607096
+    },
+    {
+      "catalog": "GWTC-6",
+      "n": 67,
+      "T": 5.501922928433938
+    }
+  ],
+  "frozen_reference": {
+    "T": 27.74937425490783,
+    "p": 6.635481952522796e-08,
+    "z": 5.275064,
+    "source": "research/gwtc4/README.md: reference from frozen convolution"
+  },
+  "conditional": {
+    "A": {
+      "n": 12000,
+      "hits": 1770,
+      "p": 8.540000630165299e-08,
+      "z": 5.228598302432763,
+      "se": 8.844327547575375e-09,
+      "CI": [
+        6.806512430840525e-08,
+        1.0273488829490073e-07
+      ],
+      "zCI": [
+        5.194319714314686,
+        5.270395316565239
+      ],
+      "tailESS": 92.52535946141249,
+      "maxWeightShare": 0.02735286905910964,
+      "batchP": [
+        7.053833013989342e-08,
+        7.702561232163798e-08,
+        1.0863607644342755e-07
+      ],
+      "globalWeightMean": 0.9591382381209589,
+      "globalESS": 1803.316461161244
+    },
+    "B": {
+      "n": 12000,
+      "hits": 980,
+      "p": 9.64224440291995e-07,
+      "z": 4.7607813505538505,
+      "se": 1.8792095594486364e-07,
+      "CI": [
+        5.958993666400624e-07,
+        1.3325495139439279e-06
+      ],
+      "zCI": [
+        4.695074249285973,
+        4.856996212515071
+      ],
+      "tailESS": 26.271821591664107,
+      "maxWeightShare": 0.11754959623629987,
+      "batchP": [
+        1.1079825042656283e-06,
+        8.60208896502456e-07,
+        9.244819201079008e-07
+      ],
+      "globalWeightMean": 0.9591382381209589,
+      "globalESS": 1803.316461161244
+    }
+  },
+  "status": {
+    "A": "CONDITIONAL_ABOVE_5_ESTIMATE",
+    "B": "CONDITIONAL_BELOW_5_ESTIMATE",
+    "C": "INCOMPLETE_HISTORICAL_SELECTION_RULE",
+    "structured": "PILOT_ONLY",
+    "v3_scan": "PARTIAL_REPLAY_ONLY_LOW_TAIL_ESS",
+    "local_test_suite": "BLOCKED_EXECUTOR_OFFLINE"
+  }
+}

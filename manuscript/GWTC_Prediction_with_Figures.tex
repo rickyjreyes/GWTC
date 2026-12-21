@@ -1,0 +1,1562 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+
+\usepackage[margin=1in]{geometry}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{bm}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{seqsplit}
+
+\usepackage{microtype}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=$\bullet$}
+\usepackage{verbatim}
+
+% ============================================================
+% Hyperref
+% ============================================================
+
+\hypersetup{
+    pdftitle={Log-Periodic Structure in the GWTC Chirp-Mass Distribution: Frozen Holdout Evidence and a Prospective Prediction},
+    pdfauthor={Richard J. Reyes},
+    pdfsubject={Frozen GWTC chirp-mass prediction and prospective validation},
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% ============================================================
+% Layout
+% ============================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+
+% ============================================================
+% Macros
+% ============================================================
+
+\newcommand{\Mchirp}{M_{\mathrm{chirp}}}
+\newcommand{\Mchirpi}{M_{\mathrm{chirp},i}}
+
+\newcommand{\ellm}{\ell}
+
+\newcommand{\DeltatwoLL}{\Delta 2\log\mathcal{L}}
+\newcommand{\Deltad}{\Delta D}
+
+\newcommand{\kstar}{k_\star}
+\newcommand{\nstar}{n_\star}
+
+\newcommand{\ppred}{p_{\mathrm{holdout}}}
+
+% Hash display helper.
+\newcommand{\hashline}[2]{%
+    \noindent
+    \textbf{#1}
+    \par
+    {\ttfamily\small\seqsplit{#2}}
+    \par
+}
+
+% ============================================================
+% Document
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% Title
+% ============================================================
+
+\begin{center}
+
+{\bfseries
+Log-Periodic Structure in the GWTC Chirp-Mass Distribution:\\[0.25em]
+Frozen Holdout Evidence and a Prospective Prediction
+}
+
+\vspace{1em}
+{\large
+Richard J. Reyes
+}
+
+\vspace{0.5em}
+
+Independent Researcher
+
+\vspace{0.5em}
+
+Original manuscript: August 26, 2026\\
+First Zenodo release: August 27, 2026\\
+Illustrated revision: September 2, 2026\\
+Current manuscript revision: December 21, 2026 (unpublished)\\
+\href{https://doi.org/10.5281/zenodo.22118639}{Original DOI: 10.5281/zenodo.22118639}
+\quad \href{https://doi.org/10.5281/zenodo.22256802}{Illustrated version}
+
+
+\end{center}
+
+\vspace{1em}
+
+% ============================================================
+\begin{abstract}
+We test a Wave Confinement Theory (WCT) log-periodic spectral hypothesis
+in the detected source-frame chirp-mass distribution of gravitational-wave
+events. Its harmonic and exponential-link equations originate in the
+author's earlier WCT spectral studies. Two training-only formulations,
+a binned polynomial-Poisson model and an unbinned Gaussian kernel-density
+estimate (KDE), identified nearby angular frequencies in natural log mass,
+9.6023 and 9.7941. Their historical GWTC-5 holdout evaluations used the same
+104 events. The subsequent V4 exponential tilt fixed frequency $k=9.7$,
+amplitude $A=0.38534801946867075$, and phase $\phi=1.0982350914698238$ rad.
+All V4 parameters were fit on training data only, at the pre-registered
+frequency; GWTC-5 had also served as holdout for V2 and V3.
+
+The October 14, 2026 protocol prospectively evaluated 67 previously unseen
+eligible GWTC-6.0 events. The fixed statistic was $T=2\log\mathrm{LR}=5.501922928433937$.
+The registered Monte Carlo test yielded 83 exceedances in 10,000 trials
+($p=0.00839916$, one-sided $2.391\sigma$), satisfying its predefined
+criterion. Later numerical convolution of the same fixed KDE null gives
+$p=0.00954833$ ($2.344\sigma$). Pooling the 104 historical and 67 prospective
+events gives $T=15.45210850804104$, $p=3.82724\times10^{-5}$ and
+$3.955\sigma$. Across all 344 historical and prospective events, the
+fixed-model equivalent is $5.275\sigma$. Conditional refitting
+at fixed frequency and bandwidth yields $5.229\sigma$, and additional
+bandwidth reselection yields $4.761\sigma$ under the KDE null.
+The next prospective test is registered for the first
+complete official GWTC-7.0 release, without changing the model. These results
+establish a positive prospective test under a specified detected-mass null.
+The GWTC-6 result passes with any single event removed
+($0.0060\le p\le0.0161$).
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+The growing catalog of compact-binary coalescences provides an unusual
+opportunity to search for population-level structure in physically meaningful
+mass variables.
+
+The standard approach to gravitational-wave population inference models
+the observed mass distribution through astrophysical formation channels,
+selection effects, measurement uncertainties, and parametric or
+non-parametric population models.
+
+Instead, we ask a narrower diagnostic question:
+
+\begin{quote}
+Does the empirical distribution of a positive scale variable contain a
+stable residual mode that is approximately periodic in its logarithm and
+that predicts data not used to select the mode?
+\end{quote}
+
+For a positive dimensionless scale variable \(z\), define
+\begin{equation}
+\ell = \ln z.
+\end{equation}
+
+A log-periodic residual can then be represented as
+\begin{equation}
+R(\ell)
+=
+a\cos(k\ell)+b\sin(k\ell),
+\end{equation}
+or equivalently
+\begin{equation}
+R(\ell)
+=
+A\cos(k\ell+\phi),
+\end{equation}
+where
+\begin{equation}
+A=\sqrt{a^2+b^2},\qquad \phi=-\operatorname{atan2}(b,a).
+\end{equation}
+Here the plus-sign phase convention is used only for this general
+harmonic representation. The frozen V4 model below uses the minus-sign
+convention specified in Eq.~\eqref{eq:wct-to-gwtc}.
+
+The parameter \(k\) is the log-domain angular frequency.
+
+For a finite active interval
+\begin{equation}
+\Delta\ell
+=
+\ell_{\max}-\ell_{\min},
+\end{equation}
+one may also define an effective winding count
+\begin{equation}
+n
+=
+\frac{k\Delta\ell}{2\pi}.
+\label{eq:winding}
+\end{equation}
+
+The quantity \(n\) is useful for interpreting the number of cycles across
+a particular analysis window. However, \(n\) depends explicitly on
+\(\Delta\ell\), whereas \(k\) is more portable between data releases.
+
+Accordingly, the prospective prediction presented in this paper is stated
+primarily in terms of \(k\), not \(n\).
+
+The theoretical origin of the tested equations is Richard J. Reyes's Wave
+Confinement Theory (WCT) research program \cite{WCT}. In particular, the
+earlier WCT neutrino, collider and atomic-line manuscripts explicitly
+introduce the log-periodic ansatz, its scale-coordinate transformation,
+the harmonic log-link and active-domain winding
+\cite{WCTJUNO,WCTLHC,WCTWinding,WCTNIST}. This paper adapts that
+equation family to gravitational-wave chirp masses.
+
+The central empirical question is whether the residual predicts held-out
+data. GWTC-5 served as historical holdout and robustness evidence, while
+GWTC-6 is the first prospective independent catalog-level test of the
+final V4 tilt. The original training and historical results are retained
+below for provenance.
+
+% ============================================================
+\section{Theoretical origin and derivation of the GWTC model from the WCT spectral ansatz}
+\label{sec:wct-provenance}
+
+The foundational WCT framework, published in 2025
+\cite{WCT}, investigates wave confinement, resonant structure and
+geometric scale selection. The particular equations tested here have
+direct precedents in four of the author's papers released before the
+August 2026 GWTC manuscript.
+
+\subsection{Logarithmic harmonic and change of observable}
+The November 2025 WCT ghost-mode paper \cite{WCTJUNO}, Eqs.~(10)--(11)
+of the November 25 revision, specifies the multiplicative
+spectral perturbation
+\begin{equation}
+\Phi(E)=\Phi_0(E)[1+\delta_g(E)],\qquad
+\delta_g(E)=A_g\cos\!\left(k_\ell\ln\frac{E}{E_0}+\phi_g\right).
+\label{eq:wct-ghost}
+\end{equation}
+This is the earlier WCT spectral ansatz from which the harmonic form
+used in GWTC is adapted. The April 2026 WCT flavor-physics paper
+\cite{WCTLHC}, Eqs.~(9)--(13), carries this ansatz into logarithmic
+dilepton momentum transfer using $E\propto\sqrt{q^2}$ and combines
+it with a phenomenological curvature factor. It shows explicitly
+how a change of observable rescales log-frequency and changes the
+phase convention. No numerical frequency is transferred from
+either system to GWTC.
+
+For the gravitational-wave application, define the dimensionless
+argument
+\begin{equation}
+x=\ln\!\left(\frac{M_{c,\mathrm{source}}}{M_\odot}\right).
+\end{equation}
+The corresponding first harmonic, with the GWTC V4 phase convention, is
+\begin{equation}
+g(x)=A\cos(kx-\phi)=a\cos(kx)+b\sin(kx),
+\quad a=A\cos\phi,\quad b=A\sin\phi.
+\label{eq:wct-to-gwtc}
+\end{equation}
+This is an algebraic adaptation of the WCT spectral ansatz. The
+identification of chirp mass as the logarithmic observable is the
+phenomenological hypothesis tested in this work.
+
+\subsection{Exponential harmonic and probability normalization}
+The May 2026 NIST atomic-line study \cite{WCTNIST}, Eq.~(13), already
+implements the same quadrature harmonic inside a Poisson log-link:
+\begin{equation}
+\mu_j(k)=B_j\exp\!\left(
+ [X_0\beta(k)]_j+a(k)\cos(k\ell_j)+b(k)\sin(k\ell_j)
+\right).
+\label{eq:wct-nist-link}
+\end{equation}
+The GWTC unbinned model inherits the functional structure of this
+earlier WCT spectral analysis. Given the normalized baseline density
+$q_0(x)$ in log chirp mass, exponentiating the quadrature harmonic
+and requiring unit integral gives
+\begin{equation}
+q_1(x)=\frac{q_0(x)e^{g(x)}}{Z},\qquad
+Z=\int q_0(u)e^{g(u)}\,du.
+\label{eq:wct-gwtc-density}
+\end{equation}
+Consequently the fixed-sample log-likelihood ratio is
+\begin{equation}
+2\log\frac{\prod_i q_1(x_i)}{\prod_i q_0(x_i)}
+=2\sum_i\left[g(x_i)-\ln Z\right].
+\label{eq:wct-gwtc-lr}
+\end{equation}
+Equations~\eqref{eq:wct-to-gwtc}--\eqref{eq:wct-gwtc-lr} make the
+connection to the earlier WCT spectral equations explicit. The
+exponential link defines a positive density for any finite amplitude.
+
+\subsection{Scale recurrence and observable winding}
+The May 2026 open-data collider study \cite{WCTWinding},
+Eqs.~(21)--(22), distinguishes closed-loop phase winding from the
+observable cycle count over a finite logarithmic support. The NIST
+study \cite{WCTNIST}, Eq.~(19), uses the same active-domain relation
+as Eq.~\eqref{eq:winding}. In this notation the modeled residual
+repeats under the mass rescaling
+\begin{equation}
+\frac{M_c'}{M_c}=\exp(2\pi/k),
+\qquad g(x+2\pi/k)=g(x).
+\end{equation}
+The provenance is therefore specific: the log-harmonic and winding
+equations were introduced in the author's earlier WCT spectral work,
+and the GWTC likelihood follows by adapting the harmonic log-link
+to a normalized chirp-mass density. The numerical frequency
+$k=9.7$, amplitude, phase and baseline were determined empirically
+and frozen as described below.
+
+% ============================================================
+
+The effect of the logarithmic coordinate on the observed residual geometry is
+illustrated in Fig.~\ref{fig:gwtc-warp}. The corresponding helix and its phase
+projection are shown in Appendix~\ref{sec:visual-supplement}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{gwtc_chirp_to_wave.pdf}
+\caption{Linear-to-logarithmic coordinate transformation of the displayed
+chirp-mass density ratio. (a) The same empirical ratio is drawn along a
+continuous Box--Cox coordinate warp between linear mass (back) and log
+mass (front), with teal lines at the frozen crests. (b) The front edge is
+shown against the frozen model. The orange curve uses all 171 historical
+GWTC-5 and prospective GWTC-6 masses with a display-only Gaussian bandwidth
+of 0.075 in natural log mass. The frozen model and baseline densities are
+smoothed by the same display kernel. No parameters or likelihood scores
+are estimated from this smoothed representation.}
+\label{fig:gwtc-warp}
+\end{figure}
+
+
+\section{Scope of the Claim}
+% ============================================================
+
+The hierarchy of claims is important.
+
+The original historical analyses tested the following claim:
+
+\begin{quote}
+A residual mode selected from pre-GWTC-5 training data predicts the
+source-frame chirp-mass distribution of the frozen GWTC-5 holdout better
+than the declared smooth background model.
+\end{quote}
+
+
+% ============================================================
+\section{Data}
+% ============================================================
+
+The analysis uses publicly available gravitational-wave event information
+obtained from the Gravitational Wave Open Science Center event API
+\cite{GWOSC}. The following historical counts describe the original snapshot,
+not the subsequent GWTC-6 catalog.
+
+The canonical table constructed for the analysis contained
+\begin{equation}
+N_{\rm entries}=671
+\end{equation}
+catalog entries corresponding to
+\begin{equation}
+N_{\rm unique}=433
+\end{equation}
+unique events.
+
+After selecting the preferred catalog entry for each event and imposing
+\begin{equation}
+p_{\rm astro}\geq0.5,
+\end{equation}
+the canonical cumulative sample contained
+\begin{equation}
+N_{\rm canonical}=386
+\end{equation}
+events.
+
+The strict frozen manifest divided these into
+\begin{align}
+N_{\rm manifest,train} &=225,\\
+N_{\rm manifest,holdout}&=161.
+\end{align}
+
+For the primary variable
+\begin{equation}
+z=\Mchirp/M_\odot,
+\end{equation}
+the strict training analysis contained
+\begin{equation}
+N_{\rm train}=173
+\end{equation}
+finite positive chirp-mass values.
+
+The GWTC-5 holdout contained
+\begin{equation}
+N_{\rm holdout}=104
+\end{equation}
+finite positive chirp-mass values usable in the frozen test.
+
+All \(104\) holdout values fell inside the frozen training-domain support.
+
+% ============================================================
+\section{Frozen Holdout Protocol}
+% ============================================================
+
+The original V2 and V3 procedures restricted their model-fitting and
+selection operations to the training set.
+
+The required analysis order was therefore
+\begin{equation}
+\begin{gathered}
+\text{freeze split}\rightarrow\text{select background on training}
+\rightarrow\text{select residual on training}\\
+\rightarrow\text{freeze model}\rightarrow\text{evaluate holdout once}
+\end{gathered}
+\end{equation}
+
+The holdout catalog was defined by the rule
+\begin{equation}
+\texttt{catalog\_prefix = GWTC-5}.
+\end{equation}
+
+The resulting manifest was hashed before the strict holdout result was
+interpreted.
+
+\subsection{Frozen V2 evidence hashes}
+
+\hashline
+{Holdout manifest SHA-256:}
+{90e3ae250f078396d7676cc2abe6169ca06cd7d7d9cea95aaaf5464a1ec43bf7}
+
+\hashline
+{Training-only baseline-selection SHA-256:}
+{e99960d9099fe3809c4938d428caed62b1d88713ad5d7e724ef7482f53695c23}
+
+\hashline
+{Frozen V2 training-model SHA-256:}
+{d9cd1fae26ba3aa49b3bd46addecddd9e1bc882e4f4032cc0d9073da10d90336}
+
+These artifacts were frozen before the strict V2 holdout evaluator was run.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{publication_protocol.pdf}
+\caption{Strict frozen holdout protocol. Original V2/V3 training-only pipeline.}
+\label{fig:frozen-protocol}
+\end{figure}
+
+% ============================================================
+\section{V2: Binned Polynomial-Poisson Analysis}
+% ============================================================
+
+\subsection{Log-domain density field}
+
+For each positive chirp mass,
+\begin{equation}
+\ell_i
+=
+\ln M_{\mathrm{chirp},i}.
+\end{equation}
+
+Equivalently, using the notation defined above,
+\begin{equation}
+\ell_i
+=
+\ln \Mchirpi.
+\end{equation}
+
+The training-domain values were represented by a histogram count field
+\begin{equation}
+y_j
+\end{equation}
+over bin centers
+\begin{equation}
+\ell_j.
+\end{equation}
+
+A smooth Poisson background was parameterized through
+\begin{equation}
+\log\mu_0(\ell)
+=
+\sum_{r=0}^{d}\beta_r t^r,
+\end{equation}
+where \(t\) is a centered and scaled log-mass coordinate.
+
+Candidate polynomial degrees
+\begin{equation}
+d\in\{3,4,5,6,7,8\}
+\end{equation}
+were compared using training-only predictive Poisson deviance.
+
+The selected degree was
+\begin{equation}
+\boxed{d_\star=7}.
+\end{equation}
+
+The mean validation deviance was
+\begin{equation}
+D_{\rm CV}=20.4508.
+\end{equation}
+
+% ============================================================
+\subsection{Residual model}
+% ============================================================
+
+The alternative model was
+\begin{equation}
+\log\mu_1(\ell)
+=
+\log\mu_0(\ell)
++
+c
++
+a\cos(k\ell)
++
+b\sin(k\ell).
+\end{equation}
+
+For each declared \(k\), the Poisson likelihood was optimized with respect
+to the residual coefficients.
+
+The improvement statistic was
+\begin{equation}
+\Delta D(k)
+=
+D[y\Vert\mu_0]
+-
+D[y\Vert\mu_1(k)].
+\end{equation}
+
+The training-only scan selected
+\begin{equation}
+\boxed{k_\star^{\rm V2}=9.6023256}.
+\end{equation}
+
+Across the training support, this corresponds to
+\begin{equation}
+\boxed{n_\star^{\rm V2}=6.79239}.
+\end{equation}
+
+The frozen phase was
+\begin{equation}
+\boxed{\phi_\star^{\rm V2}=-0.79107765},
+\end{equation}
+and the frozen amplitude was
+\begin{equation}
+\boxed{A_\star^{\rm V2}=0.47106668}.
+\end{equation}
+
+The training improvement was
+\begin{equation}
+\boxed{
+\Delta D_{\rm train}^{\rm V2}
+=
+18.3377
+}.
+\end{equation}
+
+No holdout event had been used to choose these quantities.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{publication_v2_frozen_model.pdf}
+\caption{Training-frozen V2 chirp-mass model. The degree-7 smooth baseline and the frozen residual alternative with $k_\star^{\rm V2}=9.6023$ are generated from the committed training-only frozen model artifact. No holdout event is used to select either curve.}
+\label{fig:v2-frozen-model}
+\end{figure}
+
+% ============================================================
+\subsection{Frozen V2 holdout}
+% ============================================================
+
+The frozen model was then applied to the GWTC-5 holdout without rescanning
+\(k\), changing phase, changing amplitude, or refitting the smooth
+background shape.
+
+The result was
+\begin{equation}
+\boxed{
+\Delta D_{\rm holdout}^{\rm V2}
+=
+10.035425
+}.
+\end{equation}
+
+A fixed-model null calibration with
+\begin{equation}
+N_{\rm null}=10\,000
+\end{equation}
+replicates gave
+\begin{equation}
+\boxed{
+p_{\rm holdout}^{\rm V2}
+=
+0.00129987
+}.
+\end{equation}
+
+The automated verdict was
+\begin{equation}
+\boxed{\texttt{PASS\_FIXED\_MODE}}.
+\end{equation}
+
+The holdout result artifact was preserved with the following SHA-256 hash.
+
+\hashline
+{V2 frozen holdout result SHA-256:}
+{92a3c11ba20777b78050bfe2abd9a71d39c64160f3d9cbc96297a8a5a8c0f64e}
+
+% ============================================================
+\section{V3: Unbinned KDE Robustness Analysis}
+% ============================================================
+
+The V2 result raised an immediate robustness question:
+
+\begin{quote}
+Could the observed residual be produced primarily by histogram binning or
+by the particular polynomial representation of the smooth background?
+\end{quote}
+
+To challenge both assumptions, a second analysis was constructed using an
+unbinned Gaussian kernel-density baseline.
+
+% ============================================================
+\subsection{Gaussian KDE baseline}
+% ============================================================
+
+For training samples
+\begin{equation}
+\ell_1,\ldots,\ell_N,
+\end{equation}
+the smooth density was modeled as
+\begin{equation}
+f_0(\ell;h)
+=
+\frac{1}{Nh}
+\sum_{i=1}^{N}
+K\left(
+\frac{\ell-\ell_i}{h}
+\right),
+\end{equation}
+with Gaussian kernel
+\begin{equation}
+K(u)
+=
+\frac{1}{\sqrt{2\pi}}
+e^{-u^2/2}.
+\end{equation}
+
+The bandwidth was selected using training-only leave-one-out likelihood.
+
+The chosen bandwidth was
+\begin{equation}
+\boxed{
+h_\star=0.19675997
+}.
+\end{equation}
+
+The corresponding bandwidth multiplier was
+\begin{equation}
+\boxed{0.75}.
+\end{equation}
+
+% ============================================================
+\subsection{Unbinned residual density}
+% ============================================================
+
+The alternative density was defined as an exponential tilt of the frozen
+KDE baseline:
+\begin{equation}
+f_1(\ell)
+=
+\frac{
+f_0(\ell)
+\exp\left[
+a\cos(k\ell)+b\sin(k\ell)
+\right]
+}{
+Z(k,a,b)
+},
+\label{eq:kde_alt}
+\end{equation}
+where
+\begin{equation}
+Z(k,a,b)
+=
+\int
+f_0(\ell)
+\exp\left[
+a\cos(k\ell)+b\sin(k\ell)
+\right]
+\,d\ell
+\end{equation}
+ensures normalization.
+
+No histogram counts enter the likelihood comparison.
+
+The training likelihood statistic was
+\begin{equation}
+\Delta 2\log\mathcal{L}
+=
+2\sum_{i=1}^{N}
+\log
+\frac{
+f_1(\ell_i)
+}{
+f_0(\ell_i)
+}.
+\end{equation}
+
+The training-only optimization selected
+\begin{equation}
+\boxed{
+k_\star^{\rm V3}=9.7941176
+}.
+\end{equation}
+
+This corresponds to
+\begin{equation}
+\boxed{
+n_\star^{\rm V3}=6.928061
+}.
+\end{equation}
+
+The frozen coefficients were
+\begin{align}
+a_\star &= 0.0885797,\\
+b_\star &= 0.37468118.
+\end{align}
+
+Thus
+\begin{equation}
+\boxed{
+A_\star^{\rm V3}
+=
+\sqrt{a_\star^2+b_\star^2}
+=
+0.38500955
+}.
+\end{equation}
+
+The training likelihood improvement was
+\begin{equation}
+\boxed{
+\Delta 2\log\mathcal{L}_{\rm train}^{\rm V3}
+=
+12.285802
+}.
+\end{equation}
+
+The frozen V3 model was hashed and committed before holdout evaluation.
+
+\hashline
+{Frozen V3 unbinned KDE model SHA-256:}
+{978fe482d4a00ae5c577adb83fd444721bcd9de83692cba4aced0e2cab39904b}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{publication_v3_frequency_scan.pdf}
+\caption{V3 training-only frequency scan. The shaded region marks the preregistered prospective interval $9.5\leq k\leq10.0$, the dashed line marks $k_{\rm pred}=9.7$, and the training maximum occurs at $k_\star^{\rm V3}=9.7941$. The holdout is not used to choose the scan maximum.}
+\label{fig:v3-frequency-scan}
+\end{figure}
+
+% ============================================================
+\subsection{Frozen V3 holdout}
+% ============================================================
+
+The V3 evaluator was not permitted to
+
+\begin{enumerate}
+
+    \item change KDE bandwidth;
+
+    \item rescan \(k\);
+
+    \item refit \(a\);
+
+    \item refit \(b\);
+
+    \item alter the training/holdout manifest;
+
+    \item redefine the analyzed variable after seeing the holdout.
+
+\end{enumerate}
+
+For the \(104\) finite positive GWTC-5 chirp masses, the frozen model gave
+\begin{equation}
+\boxed{
+\Delta 2\log\mathcal{L}_{\rm holdout}^{\rm V3}
+=
+10.012203
+}.
+\end{equation}
+
+All \(104\) events were inside the frozen training support:
+\begin{align}
+N_{\rm inside} &=104,\\
+N_{\rm outside}&=0.
+\end{align}
+
+With
+\begin{equation}
+N_{\rm null}=10\,000,
+\end{equation}
+the calibrated result was
+\begin{equation}
+\boxed{
+p_{\rm holdout}^{\rm V3}
+=
+0.00089991001
+}.
+\end{equation}
+
+The verdict was
+\begin{equation}
+\boxed{
+\texttt{PASS\_ROBUSTNESS\_FIXED\_MODE}
+}.
+\end{equation}
+
+The final result artifact was preserved with the following hash.
+
+\hashline
+{V3 unbinned KDE holdout result SHA-256:}
+{80ca19b5c4671f712e56191bef1d67261b42308d6ffb79f4db88dd3983e5ba71}
+
+% ============================================================
+\section{Cross-Method Agreement}
+% ============================================================
+
+The central numerical comparison is shown in
+Table~\ref{tab:comparison}.
+
+\begin{table}[ht]
+\centering
+
+\caption{Comparison of the strict V2 and V3 analyses.}
+
+\label{tab:comparison}
+
+\small
+
+\begin{tabular}{lcc}
+
+\toprule
+
+Quantity
+&
+V2
+&
+V3
+\\
+
+\midrule
+
+Analysis type
+&
+Binned Poisson
+&
+Unbinned likelihood
+\\
+
+Smooth baseline
+&
+Degree-7 polynomial
+&
+Gaussian KDE
+\\
+
+Background selection
+&
+Training CV
+&
+Training LOO likelihood
+\\
+
+Training \(N\)
+&
+173
+&
+173
+\\
+
+Holdout \(N\)
+&
+104
+&
+104
+\\
+
+\(k_\star\)
+&
+9.6023256
+&
+9.7941176
+\\
+
+\(n_\star\)
+&
+6.79239
+&
+6.928061
+\\
+
+Amplitude
+&
+0.47106668
+&
+0.38500955
+\\
+
+Training improvement
+&
+\(\Delta D=18.3377\)
+&
+\(\Delta 2\log\mathcal{L}=12.285802\)
+\\
+
+Holdout improvement
+&
+10.035425
+&
+10.012203
+\\
+
+Holdout \(p\)
+&
+0.00129987
+&
+0.00089991
+\\
+
+Verdict
+&
+PASS\_FIXED\_MODE
+&
+PASS\_ROBUSTNESS
+\\
+
+\bottomrule
+
+\end{tabular}
+
+\end{table}
+
+The difference in selected log-frequency is
+\begin{equation}
+\Delta k
+=
+9.7941176-9.6023256
+=
+0.1917920.
+\end{equation}
+
+Relative to their mean,
+\begin{equation}
+\bar{k}
+=
+\frac{
+9.6023256+9.7941176
+}{2}
+=
+9.6982216,
+\end{equation}
+the fractional separation is approximately
+\begin{equation}
+\frac{\Delta k}{\bar{k}}
+\approx
+0.0198.
+\end{equation}
+
+Thus the two methods differ by only about \(2\%\) in their selected
+log-frequency despite replacing both the smooth-background representation
+and the likelihood construction.
+
+
+
+
+
+% ============================================================
+\section{Frozen V4 model and historical GWTC-5 evidence}
+The earlier nominal frequency interval
+$9.5\le k\le10.0$ describes the historical prediction. The actual
+prospective likelihood uses the single frozen value $k=9.7$ and fixed
+coefficients, without scanning the interval.
+
+Let $x=\ln(M_{c,\mathrm{source}}/M_\odot)$ and $q_0(x)$ be the archived V3
+Gaussian KDE constructed from the 173 training masses with fixed bandwidth
+$h=0.19675997038948742$. V4 freezes
+\begin{align}
+g(x)&=a\cos(kx)+b\sin(kx)=A\cos(kx-\phi),\\
+q_1(x)&=q_0(x)\exp[g(x)]/Z,\\
+k&=9.7,\\
+A&=0.38534801946867075,\\
+\phi&=1.0982350914698238\ \mathrm{rad},\\
+a&=0.17539820818119706,\\
+b&=0.34311596388867205,\\
+Z&=1.051624662201406.
+\end{align}
+Here $\phi=\operatorname{atan2}(b,a)$ and $Z=\int q_0(x)e^{g(x)}dx$ is the
+archived normalizer. The positive phase is in the minus-sign cosine
+convention. The fixed-model statistic for $N$ eligible events is
+\begin{equation}\label{eq:fixedT}
+T=2\sum_{i=1}^N[g(x_i)-\ln Z].
+\end{equation}
+The null is $N$ independent draws from the specified KDE, conditional on
+sample size. Kernel-density estimates are an established tool for
+compact-binary population inference \cite{SadiqDentWysocki,KDE}.
+The upper-tail probability of $T$ is calibrated directly,
+rather than using $\sqrt{T}$ as a significance.
+
+On the 104 historical GWTC-5 events, $T=9.950185579607101$.
+The refined calibration reported below gives $p=0.000727351948265963$
+and one-sided $3.184\sigma$.
+Fig.~\ref{fig:v4-structured-nulls} shows the V4 structured-null scenarios.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{publication_v4_structured_nulls.pdf}
+\caption{Original V4 structured nonperiodic null scenarios on GWTC-5.
+Illustrative selection exponents $\gamma=0,1.5,2.5$ give
+$p=0.00559944,0.00019998,0.00029997$, respectively. They are not
+injection-calibrated population comparisons.}
+\label{fig:v4-structured-nulls}
+\end{figure}
+
+\section{Prospective GWTC-6 validation}
+\label{sec:gwtc6}
+The prospective protocol was published on October 14, 2026 in commit
+\texttt{764c0bc} (PR 17). The GWTC-6.0 public release followed on
+December 16, 2026 \cite{GWTC}. The archived pre-evaluation manifest was
+pushed December 18 at 00:05:39 UTC (December 17 Pacific time) (commit \texttt{b28cecf}). The one-shot
+evaluation followed at 00:06:00 UTC, with unchanged results committed in
+\texttt{a840716}. This chronology and the original frozen inputs are
+documented in the \href{https://github.com/rickyjreyes/GWTC/blob/b3238ec7bd95afa8284ec9693112dddb666af000/validation/GWTC6_20261217/VALIDATION_REPORT.md}{validation report}.
+
+The release contained 101 new catalog rows relative to the historical
+snapshot of 671 entries. One row corresponded to a previously known event
+(GW250207\_115645). Of the remaining 100, 33 lacked a usable source-frame
+chirp mass and were recorded as invalid mass. All 67 events with eligible
+finite positive masses were retained. No primary exclusion was based
+on the residual score. The catalog builder and the original
+$p_{\rm astro}\ge0.5$ criterion remained unchanged.
+
+The original one-shot test computed
+\begin{equation}
+T=5.501922928433937.
+\end{equation}
+With 83 exceedances among 10,000 null realizations (seed 20261014),
+the add-one estimate was $p=0.008399160083991601$,
+one-sided $2.391\sigma$. The exact binomial 95\% interval on the
+exceedance probability was $[0.0066162,0.0102789]$.
+The result satisfied the registered rule $T>0$, $p<0.05$.
+The archived verdict is \texttt{PASS\_FUTURE\_FROZEN\_MODE}.
+No amplitude, frequency, phase, normalizer or eligibility criterion
+was refitted to the 67 events.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\linewidth]{../validation/GWTC6_20261217/figures/primary_null_vs_observed.png}
+\caption{Archived primary GWTC-6 and historical GWTC-5 KDE null
+comparison from the original validation. This figure uses the original
+Monte Carlo calibration.}
+\end{figure}
+
+A post-score refit of amplitude and phase at fixed $k=9.7$
+gave $A\simeq0.417$ and $\phi\simeq1.078$ rad, a signed difference
+of about $-0.020$ rad. The bootstrap interval for the phase difference
+was $[-0.45,0.38]$ rad at 68\% and $[-0.98,0.85]$ rad at 95\%.
+The refit
+did not enter the verdict. The observed $T/N\simeq0.082$ is positive.
+The predeclared V4 scenarios at $\gamma=0,1.5,2.5$ gave $p=0.0316,0.0030,0.0044$.
+The V3 diagnostic gave $p=0.0080$ and the binned diagnostic $p=0.0029$.
+
+
+Figure~\ref{fig:gwtc-posterior-curtain} shows the 67 event-level chirp-mass
+posteriors against the frozen recurrence crests. Figure~\ref{fig:gwtc-needle}
+shows the fixed coefficient pair on three likelihood landscapes, using
+the same KDE and frequency for each sample.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{gwtc_posterior_curtain.pdf}
+\caption{Posterior curtain for the 67 eligible GWTC-6 compact-binary
+events in merger-date order, earliest at the top. Each ridge is constructed
+from the archived source-frame chirp-mass posterior samples in natural
+log mass, smoothed by a Gaussian of width 0.025 for display and normalized
+to equal peak height. The ridge color encodes the posterior mean
+$\cos(kx-\phi)$, and short black strokes mark the mass point estimates
+used in the registered test. Teal vertical lines mark predicted modulation
+crests (solar masses). The posterior shapes are illustrative of
+measurement uncertainty; the registered statistic uses the point estimates.}
+\label{fig:gwtc-posterior-curtain}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\linewidth]{gwtc_three_catalogs.pdf}
+\caption{The same frozen coefficient pair across the training sample,
+historical GWTC-5 holdout, and prospective GWTC-6 sample. Each panel
+evaluates the two-coefficient likelihood at the fixed frequency $k=9.7$
+with the archived V3 KDE. The teal point and dashed guide identify
+$(a,b)$ fixed in V4; the triangle in GWTC-6 marks the archived descriptive
+refit. Blue shading increases with the likelihood ratio. The gray line
+marks $T=0$ and the orange contour is 2.30 below the grid maximum
+(an approximate two-parameter likelihood contour, not an exact
+confidence region). The GWTC-6 refit and this visualization do not
+enter the frozen test.}
+\label{fig:gwtc-needle}
+\end{figure}
+
+\section{Refined numerical calibration and cumulative evidence}
+\label{sec:calibration}
+The subsequent GWTC-7 registration archived an independent numerical
+calibration of Eq.~\eqref{eq:fixedT} with exactly the original inputs.
+The wrapped Gaussian phase density is integrated through harmonic nine.
+The omitted harmonics are bounded above by $10^{-78}$ in the protocol.
+Integration over bins of the cosine score gives a discretized
+single-event score distribution. Raising the zero-padded characteristic
+function to the $N$th power and inverting by FFT gives the sum distribution.
+Bounds are obtained by shifting the threshold by $N$ half-bin widths
+in both directions. The historical fine and coarse resolutions are
+32768 and 8192 intervals.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Identical V4 statistic and refined one-sided KDE calibration.
+Digits reproduced from the archived numerical record.}
+\begin{tabular}{lrrr}
+\toprule
+Cohort & $N$ & $T$ & $p$ ($z=\Phi^{-1}(1-p)$)\\
+\midrule
+GWTC-5 historical &104&9.950185579607101&0.000727352 (3.184)\\
+GWTC-6 prospective &67&5.501922928433937&0.009548334 (2.344)\\
+Pooled historical &171&15.45210850804104&$3.82724\times10^{-5}$ (3.955)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Existing discretization brackets.}
+\begin{tabular}{lcc}
+\toprule
+Cohort & 32768-bin bracket & 8192-bin bracket\\
+\midrule
+GWTC-5 & $[7.26217,7.28488]10^{-4}$ & $[7.22817,7.31899]10^{-4}$\\
+GWTC-6 & $[9.53896,9.55744]10^{-3}$ & $[9.51105,9.58497]10^{-3}$\\
+Pooled & $[3.81803,3.83657]10^{-5}$ & $[3.79041,3.86456]10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Archived direct Monte Carlo cross-checks. Intervals are exact
+95\% binomial intervals on the exceedance probability. The original
+seed and independent calibration are distinct experiments.}
+\begin{tabular}{lrrl}
+\toprule
+Cohort & Exceedances/trials & Add-one $p$ & 95\% interval\\
+\midrule
+GWTC-5 &9/10000&0.00099990&$[0.00041162,0.00170779]$\\
+GWTC-6 &83/10000&0.00839916&$[0.00661617,0.01027885]$\\
+Pooled &0/10000&0.00009999&$[0,0.00036882]$\\
+GWTC-5 &75/100000&0.00075999&$[0.00058997,0.00094004]$\\
+GWTC-6 &952/100000&0.00952990&$[0.00892741,0.01014130]$\\
+Pooled &8/100000&0.00009000&$[0.00003454,0.00015763]$\\
+Pooled &40/1000000&0.00004100&$[0.00002858,0.00005447]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The refined $2.344\sigma$ result replaces neither the original
+registered Monte Carlo receipt nor its verdict. It specifies the same
+upper tail more precisely. All figures and calculations in this section come from
+\href{https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/REPRODUCTION.json}{REPRODUCTION.json}
+and the original report.
+
+\subsection{Historical catalog accumulation and conditional refitting}
+The frozen V4 score was evaluated on 344 unique events spanning the
+training catalogs, historical GWTC-5 and prospective GWTC-6.
+Every disjoint primary-catalog subset contributed a positive likelihood
+gain. The combined statistic is $T=27.749374255$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Frozen V4 likelihood accumulation by primary catalog label.}
+\begin{tabular}{lrrr}
+\toprule
+Subset & $N$ & $T$ & Running $\sigma$\\
+\midrule
+GWTC-1 &1&0.5538&0.881\\
+GWTC-2.1 &40&2.0051&1.594\\
+IAS-O3a &10&1.5831&2.030\\
+GWTC-3 &34&6.7331&3.440\\
+GWTC-4.1 &88&1.4222&3.502\\
+GWTC-5 &104&9.9502&4.722\\
+GWTC-6 &67&5.5019&5.275\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conditional parametric-bootstrap calibration draws 173 training and
+171 evaluation observations from the frozen KDE null per replicate.
+At fixed $k=9.7$, Tier A reconstructs the training KDE at fixed bandwidth
+and refits both harmonic coefficients using the original likelihood
+objective and coefficient bounds. Tier B additionally reselects the
+bandwidth by leave-one-out likelihood over the original seven candidates.
+Importance sampling estimates the rare-event tails using 12,000 catalogs
+with likelihood-ratio weights.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All-event KDE significance estimates. Intervals are approximate
+95\% Monte Carlo intervals for the weighted tail estimates.}
+\begin{tabular}{lccc}
+\toprule
+Calibration & $p$ & MC interval & $\sigma$\\
+\midrule
+Fixed reference & $6.63548\,10^{-8}$ & --- & 5.275\\
+Tier A & $8.5400\,10^{-8}$ & $[6.8065,10.273]10^{-8}$ & 5.229\\
+Tier B & $9.6422\,10^{-7}$ & $[5.9590,13.325]10^{-7}$ & 4.761\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Tier A tail corresponds to approximately one in
+11.7 million null catalogs; Tier B corresponds to one in 1.04 million.
+The frozen score, simulation implementation and receipts are archived
+in \href{https://github.com/rickyjreyes/GWTC/pull/34}{PR 34} and
+\href{https://github.com/rickyjreyes/GWTC/pull/35}{PR 35}.
+The prospective GWTC-7 endpoint retains its original frozen parameters.
+
+
+Figure~\ref{fig:gwtc-accumulation} connects these calibrations to the
+event-by-event cumulative frozen likelihood score.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{gwtc_accumulation.pdf}
+\caption{Accumulation of the frozen V4 statistic across 344 unique events.
+(a) The running score follows primary catalog order and merger date within
+each catalog. The blue band is the central 95\% interval under the
+specified fixed KDE for each sample size, and dotted or dashed curves
+mark reference one-sided significance thresholds from rounded-grid
+convolution. These are pointwise reference distributions.
+(b) The all-event fixed reference, Tier A and Tier B conditional
+calibrations and independent GWTC-6 result, with approximate
+Monte Carlo intervals for A and B. The three all-event estimates include
+training events and condition on the selected frequency; full historical
+selection calibration remains unresolved. The prospective point uses
+the refined KDE tail.}
+\label{fig:gwtc-accumulation}
+\end{figure}
+
+\clearpage
+\section{GWTC-7 prospective prediction}
+The registered protocol is fixed in merged PR 26.
+\hashline{Registration commit}{cbbb26c6695309109a1565c2bd1e8bc88826b190}
+\hashline{Manifest SHA-256}{aced671f0e678243fd89f596cc5acdb83179ba801282182d8a9c7c44f5bf3b48}
+The publication record is in the
+\href{https://github.com/rickyjreyes/GWTC/pull/26}{registration PR}
+and the pinned \href{https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/PROTOCOL.md}{protocol}.
+All 21 registered inputs are listed in the appendix and their SHA-256
+values reside in the frozen manifest.
+
+Score the first complete official GWOSC GWTC-7.0 release once, at its
+actual eligible sample size. Use the archived builder, primary
+\texttt{commonName}, $p_{\rm astro}\ge0.5$, absence from the complete historical
+archive, and finite positive source-frame chirp mass in solar masses with
+the original component-mass fallback. Record missing masses. Unexpected
+IDs, ambiguous duplicates, or GPS separation at most one second block
+execution pending independent identity review. No subgroup substitution,
+interim looks, tuning or selective exclusions are allowed.
+
+The primary endpoint is Eq.~\eqref{eq:fixedT} for newly eligible GWTC-7
+events alone, with one-sided $\alpha=0.05$, $T>0$, numerical interval
+resolution, and nested $5\sigma$ threshold
+$p\le2.866515718791933\times10^{-7}$, requiring independent reproduction.
+The prospective calibration uses 16384 intervals with an 8192 interval
+cross-check. The secondary endpoint adds the historical fixed scores from
+104 and 67 events to the primary sample.
+
+
+The registered forecast is illustrated in Fig.~\ref{fig:gwtc-two-futures}
+in Appendix~\ref{sec:visual-supplement}. It preserves the original
+GWTC-7-only test and power scenarios.
+
+\section{Robustness checks and open tests}
+\begin{itemize}
+\item Posterior uncertainty. Using the official parameter-estimation
+posteriors for all 67 GWTC-6 events, the posterior-expected statistic
+remains positive at 2.313, about 42\% of the point estimate.
+\item Event influence. GWTC-6 leave-one-out p-values range from 0.0060
+to 0.0161, so the result passes with any single event removed.
+Removing the five largest contributors gives $p=0.058$. The larger
+GWTC-7 sample will test whether the signal is spread across the
+population.
+\item Selection effects. Detector selection and catalog publication
+effects have not yet been modeled; an injection-reweighted analysis
+remains to be done.
+\item GWTC-7 custody. The custody procedure is documented in
+\href{https://github.com/rickyjreyes/GWTC/pull/32}{PR 32}. Naming an
+independent custodian before the GWTC-7 release is the remaining step.
+\item GWTC-5 reuse. GWTC-5 served as holdout for V2, V3 and V4. All V4
+parameters were fit on training data only, at the pre-registered
+frequency $k=9.7$.
+\item Alternative populations. Calibrated comparisons against LVK
+power-law plus peak, two-peak and spline population models
+\cite{GWTC3Population,GWTC4Population,GWTC6Population} have not yet
+been completed.
+\end{itemize}
+
+\section{Relation to previous work and WCT}
+This paper builds on earlier work on log-periodic gravitational-wave
+spectra \cite{CalcagniKuroyanagi}, kernel-density population inference
+\cite{SadiqDentWysocki,KDE}, generalized linear modeling \cite{Poisson}
+and predictive model checks
+\cite{MillerPredictiveChecks,HoldoutPredictiveChecks}. Its contribution is
+the frozen WCT-derived chirp-mass residual and its prospective test.
+Section~\ref{sec:wct-provenance} documents the author's
+prior WCT equations and the normalized statistical construction used
+here. This establishes provenance of the functional hypothesis.
+
+\section{Reproducibility and data availability}
+The \href{https://github.com/rickyjreyes/GWTC}{public repository}
+archives historical snapshots, the declared protocol, event ledger, fixed
+model, implementation and outputs. The December 18 validation receipt
+and its checksums are in \path{validation/GWTC6_20261217/}.
+The figures use archived inputs and calibration receipts; see
+\path{manuscript/render_scientific_figures.py} and
+\path{scientific_figure_receipt.json}. Historical artifact hashes follow.
+\hashline{V2 holdout result}{92a3c11ba20777b78050bfe2abd9a71d39c64160f3d9cbc96297a8a5a8c0f64e}
+\hashline{V3 frozen model}{978fe482d4a00ae5c577adb83fd444721bcd9de83692cba4aced0e2cab39904b}
+\hashline{V3 holdout result}{80ca19b5c4671f712e56191bef1d67261b42308d6ffb79f4db88dd3983e5ba71}
+\hashline{V4 frozen model (archived bytes)}{694480017262182d8825fc479b3df1a8a87d97955ad9466730031bf7a6ea9585}
+\hashline{GWTC-6 prior-to-score manifest}{4804b68a2ec041e3a3745f26d44744e89971f847576f35ecd5863622ff2045fa}
+The historical source PDF versions are identified by the original
+DOI \url{https://doi.org/10.5281/zenodo.22118639} and illustrated
+revision \url{https://doi.org/10.5281/zenodo.22256802}. The current
+manuscript revision preserves them and uses the existing numerical
+archives exclusively.
+
+\section{Conclusion}
+The fixed V4 test passed its preregistered GWTC-6 KDE criterion on
+67 previously unseen eligible events, with original one-sided
+$2.391\sigma$ and refined $2.344\sigma$ significance under the same
+specified null. The tested functional form follows the author's earlier WCT
+log-periodic spectral equations, with its numerical parameters fixed
+empirically. All V4 parameters were fit on training data only, at
+the pre-registered frequency. Two independent methods selected nearly
+the same frequency (9.60 and 9.79), and the GWTC-6 result passes with
+any single event removed. Across 344 unique events, every catalog subset contributes positively
+to the frozen likelihood ratio. Conditional refitting yields
+$5.229\sigma$ at fixed frequency and bandwidth and $4.761\sigma$
+with bandwidth reselection under the KDE null.
+The unchanged GWTC-7 primary test provides the next independent test.
+
+\appendix
+\clearpage
+
+\section{Supplementary visualizations}
+\label{sec:visual-supplement}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{gwtc_helix.pdf}
+\caption{Geometric representation of the frozen log-periodic model.
+The helix uses angle $kx-\phi$ and height $x=\ln(M_c/M_\odot)$.
+Each full revolution multiplies chirp mass by
+$\exp(2\pi/9.7)=1.9112377$. Dots on the helix use the observed point
+estimates for all 344 events. At right, the wrapped Gaussian-KDE phase
+density and frozen tilted density are shown in units of the uniform
+circular density. Outer markers are GWTC-5 and GWTC-6 event phases
+(blue and orange respectively).}
+\label{fig:gwtc-helix}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{gwtc_two_futures.pdf}
+\caption{Hypothetical GWTC-7 power under the registered KDE generator
+and frozen alternative. (a) Median and central 95\% pointwise
+intervals of the new-catalog statistic, computed by the registered
+rounded-score convolution at 4096 intervals. The sole observed
+marker is the GWTC-6 reference. The pass curve enforces both
+$T>0$ and a one-sided $p<0.05$; the registered decision also requires
+numerical interval resolution. (b) Power under the frozen alternative
+(solid) and the registered GWTC-6 attenuation mixture (dashed).
+The $3\sigma$ and $5\sigma$ curves refer to the tail thresholds
+alone, as in the registered forecast; a formal pass also requires
+positive $T$. No future observations are plotted.}
+\label{fig:gwtc-two-futures}
+\end{figure}
+
+\clearpage
+
+\section{Registered GWTC-7 input inventory}
+The pinned \href{https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/FROZEN_MANIFEST.json}{FROZEN\_MANIFEST.json}
+contains all per-file SHA-256 hashes.
+\begin{enumerate}[leftmargin=*,nosep]
+\item \path{requirements.txt}
+\item \path{scripts/build_gwtc_table.py}
+\item \path{scripts/evaluate_future_gwtc.py}
+\item \path{scripts/gwtc_hierarchical_fixed_mode.py}
+\item \path{scripts/gwtc_structured_null.py}
+\item \path{scripts/gwtc_unbinned_kde.py}
+\item \path{tests/test_gwtc7.py}
+\item \path{validation/GWTC6_20261217/data/gwtc6_cumulative_clean.csv}
+\item \path{validation/GWTC6_20261217/data/raw/gwosc_allevents_raw.json}
+\item \path{validation/GWTC6_20261217/frozen_inputs/protocols/future_gwtc_v1.json}
+\item \path{validation/GWTC6_20261217/frozen_inputs/tables/gwtc_events_clean.csv}
+\item \path{validation/GWTC6_20261217/frozen_inputs/tables/gwtc_frozen_mode.json}
+\item \path{validation/GWTC6_20261217/frozen_inputs/tables/gwtc_holdout_manifest.csv}
+\item \path{validation/GWTC6_20261217/frozen_inputs/tables/gwtc_v3_frozen_unbinned_kde_mode.json}
+\item \path{validation/GWTC6_20261217/frozen_inputs/tables/gwtc_v4_frozen_structured_null.json}
+\item \path{validation/GWTC6_20261217/results/gwtc6_included_events.json}
+\item \path{validation/GWTC7/POWER_FORECAST.md}
+\item \path{validation/GWTC7/PROTOCOL.md}
+\item \path{validation/GWTC7/REPRODUCTION.json}
+\item \path{validation/GWTC7/calibration.py}
+\item \path{validation/GWTC7/run.py}
+\end{enumerate}
+\clearpage
+\begingroup\small\sloppy
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.15em}\setlength{\parskip}{0.15em}
+
+\bibitem{GWOSC}
+Gravitational Wave Open Science Center,
+\emph{GWOSC Event Catalog and Public Data Resources}.
+\url{https://gwosc.org/}
+
+\bibitem{GWTC}
+Gravitational Wave Open Science Center,
+\emph{GWTC-6.0 catalog and associated public data}.
+\url{https://gwosc.org/GWTC-6.0/}
+
+\bibitem{WCT}
+R. J. Reyes,
+\emph{The Geometry of Resonance: Wave Confinement Theory and the Emergence of Mass, Force, and Spacetime},
+2025.
+\url{https://doi.org/10.5281/zenodo.15644222}
+
+\bibitem{WCTJUNO}
+R. J. Reyes,
+\emph{JUNO Energy Resolution and Detectability of WCT Ghost-Mode Neutrinos},
+2025 (original release November 20, revised November 25).
+\url{https://doi.org/10.5281/zenodo.17715872}
+
+\bibitem{WCTLHC}
+R. J. Reyes,
+\emph{A Curvature-Induced Log-Periodic Deformation of $C_9(q^2)$:
+Wave Confinement Theory and the LHCb $B^0\to K^{*0}\mu^+\mu^-$ Anomaly},
+April 23, 2026.
+\url{https://doi.org/10.5281/zenodo.19705254}
+
+\bibitem{WCTWinding}
+R. J. Reyes,
+\emph{Log-Spectral Structure and Koide-Like Winding Geometry in
+Open-Data $B^0\to K^{*0}\mu^+\mu^-$ Candidate Spectra},
+2026 (original release May 9, revised May 13).
+\url{https://doi.org/10.5281/zenodo.20164333}
+
+\bibitem{WCTNIST}
+R. J. Reyes,
+\emph{Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List},
+May 28, 2026.
+\url{https://doi.org/10.5281/zenodo.20435463}
+
+\bibitem{GWTC6Population}
+LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration,
+\emph{GWTC-6.0: Population Properties of Merging Compact Binaries}, 2026.
+\url{https://arxiv.org/abs/2612.23189}
+
+\bibitem{GWTC3Population}
+R. Abbott et al.
+(LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration),
+``Population of Merging Compact Binaries Inferred Using Gravitational Waves
+through GWTC-3,''\linebreak
+\emph{Physical Review X},
+vol.~13,
+011048,
+2023.
+\url{https://doi.org/10.1103/PhysRevX.13.011048}
+
+\bibitem{GWTC4Population}
+LIGO Scientific Collaboration,
+Virgo Collaboration,
+and KAGRA Collaboration,
+``GWTC-4.0: Population Properties of Merging Compact Binaries,''
+\emph{The Astrophysical Journal Letters},
+vol.~1005,
+L51,
+2026.
+\url{https://doi.org/10.3847/2041-8213/ae771e}
+
+\bibitem{CalcagniKuroyanagi}
+G. Calcagni and S. Kuroyanagi,
+``Log-periodic gravitational-wave background beyond Einstein gravity,''
+\emph{Classical and Quantum Gravity},
+vol.~41,
+015031,
+2024.
+\url{https://doi.org/10.1088/1361-6382/ad1123}
+
+\bibitem{SadiqDentWysocki}
+J. Sadiq, T. Dent, and D. Wysocki,
+``Flexible and fast estimation of binary merger population distributions
+with an adaptive kernel density estimator,''
+\emph{Physical Review D},
+vol.~105,
+123014,
+2022.
+\url{https://doi.org/10.1103/PhysRevD.105.123014}
+
+\bibitem{MillerPredictiveChecks}
+S. J. Miller,
+S. Winney,
+K. Chatziioannou,
+and P. M. Meyers,
+``Posterior Predictive Checks for Gravitational-wave Populations:
+Limitations and Improvements,''
+\emph{Physical Review D}, vol.~114, 104031, 2026.
+\url{https://doi.org/10.1103/f1kr-t6xt}
+
+\bibitem{HoldoutPredictiveChecks}
+J. Li and J. H. Huggins,
+``Calibrated Model Criticism Using Split Predictive Checks,''
+\emph{Journal of the American Statistical Association}, 2026.
+\url{https://doi.org/10.1080/01621459.2026.2649585}
+
+\bibitem{KDE}
+B. W. Silverman,
+\emph{Density Estimation for Statistics and Data Analysis},
+Chapman and Hall,
+1986.
+
+\bibitem{Poisson}
+P. McCullagh and J. A. Nelder,
+\emph{Generalized Linear Models},
+Second Edition,
+Chapman and Hall,
+1989.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
