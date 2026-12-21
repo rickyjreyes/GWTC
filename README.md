@@ -1,6 +1,12 @@
-# Wave Confinement Theory: Prospective GWTC Chirp-Mass Prediction
+# Log-Periodic Structure in the GWTC Chirp-Mass Distribution: Prospective Validation and a Frozen GWTC-7 Prediction
 
 Richard J. Reyes | WCT-motivated gravitational-wave catalog research
+
+## December 21, 2026 release
+
+[LaTeX source](manuscript/GWTC_Prediction_with_Figures.tex) · [Scientific figures](manuscript/figures/) · [GWTC-7 frozen prediction](validation/GWTC7/)
+
+The new release incorporates prospective GWTC-6 validation, the 344-event cumulative analysis (5.275σ fixed-model reference, 5.229σ conditional fixed-frequency and fixed-bandwidth calibration, 4.761σ with bandwidth reselection), and the registered GWTC-7 prediction. Earlier August and September publications remain historical source records. The compiled PDF awaits synchronization with the new title and date.
 
 ## GWTC-6.0: successful prospective prediction
 
