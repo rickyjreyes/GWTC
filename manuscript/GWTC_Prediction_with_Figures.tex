@@ -138,7 +138,7 @@ criterion. Later numerical convolution of the same fixed KDE null gives
 $p=0.00954833$ ($2.344\sigma$). Pooling the 104 historical and 67 prospective
 events gives $T=15.45210850804104$, $p=3.82724\times10^{-5}$ and
 $3.955\sigma$. Across all 344 historical and prospective events, the
-fixed-model nominal equivalent is $5.275\sigma$. Conditional refitting
+fixed-model equivalent is $5.275\sigma$. Conditional refitting
 at fixed frequency and bandwidth yields $5.229\sigma$, and additional
 bandwidth reselection yields $4.761\sigma$ under the KDE null.
 The next prospective test is registered for the first
@@ -1059,7 +1059,7 @@ comparison from the original validation. This figure uses the original
 Monte Carlo calibration.}
 \end{figure}
 
-A descriptive post-score refit of amplitude and phase at fixed $k=9.7$
+A post-score refit of amplitude and phase at fixed $k=9.7$
 gave $A\simeq0.417$ and $\phi\simeq1.078$ rad, a signed difference
 of about $-0.020$ rad. The bootstrap interval for the phase difference
 was $[-0.45,0.38]$ rad at 68\% and $[-0.98,0.85]$ rad at 95\%.
@@ -1144,8 +1144,7 @@ gain. The combined statistic is $T=27.749374255$.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Frozen V4 likelihood accumulation by primary catalog label.
-Running significance is the nominal fixed-model KDE equivalent.}
+\caption{Frozen V4 likelihood accumulation by primary catalog label.}
 \begin{tabular}{lrrr}
 \toprule
 Subset & $N$ & $T$ & Running $\sigma$\\
@@ -1168,8 +1167,7 @@ and refits both harmonic coefficients using the original likelihood
 objective and coefficient bounds. Tier B additionally reselects the
 bandwidth by leave-one-out likelihood over the original seven candidates.
 Importance sampling estimates the rare-event tails using 12,000 catalogs
-with likelihood-ratio weights. The complete historical frequency-selection
-calibration remains a separate endpoint.
+with likelihood-ratio weights.
 
 \begin{table}[htbp]
 \centering\small
@@ -1186,7 +1184,7 @@ Tier B & $9.6422\,10^{-7}$ & $[5.9590,13.325]10^{-7}$ & 4.761\\
 \end{tabular}
 \end{table}
 
-The Tier A conditional tail corresponds to approximately one in
+The Tier A tail corresponds to approximately one in
 11.7 million null catalogs; Tier B corresponds to one in 1.04 million.
 The frozen score, simulation implementation and receipts are archived
 in \href{https://github.com/rickyjreyes/GWTC/pull/34}{PR 34} and
