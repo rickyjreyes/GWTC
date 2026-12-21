@@ -152,8 +152,7 @@ mass variables.
 The standard approach to gravitational-wave population inference models
 the observed mass distribution through astrophysical formation channels,
 selection effects, measurement uncertainties, and parametric or
-non-parametric population models. The present analysis does not attempt to
-replace that framework.
+non-parametric population models.
 
 Instead, we ask a narrower diagnostic question:
 
@@ -1171,22 +1170,6 @@ The prospective calibration uses 16384 intervals with an 8192 interval
 cross-check. The secondary endpoint adds the historical fixed scores from
 104 and 67 events to the primary sample.
 
-The registered protocol requires an independent custodian to archive the
-complete source JSON and official roster after publication, verify
-completeness and aliases, publish a timestamped receipt including raw-data
-SHA-256, registered manifest digest, source URL and retrieval UTC, and
-transfer the locked bytes. A clean checkout of the registration commit
-runs the registered command once in an empty output directory. Original
-endpoint and diagnostic outputs, logs, versions and hashes are archived
-regardless of outcome. Failed provenance blocks the run, and technical
-failures must preserve original artifacts without selectively repeating
-primary evaluation. The supplemental custody documentation is in
-\href{https://github.com/rickyjreyes/GWTC/pull/32}{PR 32} (open and
-unmerged at this revision).
-Cryptographic hashes verify bytes and a public history documents
-chronology. No future observations were
-used and no GWTC-7 result is claimed.
-
 \section{Relation to previous work and WCT}
 Section~\ref{sec:wct-provenance} documents the author's
 prior WCT equations and the normalized statistical construction used
@@ -1216,9 +1199,7 @@ The fixed V4 test passed its preregistered GWTC-6 KDE criterion on
 $2.391\sigma$ and refined $2.344\sigma$ significance under the same
 specified null. The tested functional form follows the author's earlier WCT
 log-periodic spectral equations, with its numerical parameters fixed
-empirically. The registered GWTC-7 primary test is unchanged,
-and its outcome, including a negative or inconclusive result,
-must be reported without changing the model or sample.
+empirically. The registered GWTC-7 primary test is unchanged.
 The evidence warrants further independent testing when the
 official catalog becomes available.
 
