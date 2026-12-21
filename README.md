@@ -1,10 +1,10 @@
-# A 1.911-Fold Mass Ladder in Gravitational-Wave Chirp Masses: Predicted Before GWTC-6, Recovered in It, and Frozen for GWTC-7
+# A 1.911-Fold Mass Ladder in Gravitational-Wave Chirp Masses: Prospective Validation in GWTC-6 and a Frozen GWTC-7 Prediction
 
 Richard J. Reyes | WCT-motivated gravitational-wave catalog research
 
 ## GWTC-7 prediction paper (December 21, 2026)
 
-**A 1.911-Fold Mass Ladder in Gravitational-Wave Chirp Masses: Predicted Before GWTC-6, Recovered in It, and Frozen for GWTC-7** (27 pages)
+**A 1.911-Fold Mass Ladder in Gravitational-Wave Chirp Masses: Prospective Validation in GWTC-6 and a Frozen GWTC-7 Prediction** (27 pages)
 
 [PDF](manuscript/gwtc7/GWTC_Prediction_with_Figures.pdf) · [LaTeX source](manuscript/gwtc7/GWTC_Prediction_with_Figures.tex) · [Figures](manuscript/gwtc7/figures/) · [Zenodo-ready source package (zip)](https://github.com/rickyjreyes/GWTC/raw/main/manuscript/gwtc7/GWTC7_Mass_Ladder_source.zip) · [SHA-256 checksums](manuscript/gwtc7/SHA256SUMS) · [GWTC-7 frozen prediction](validation/GWTC7/)
 
