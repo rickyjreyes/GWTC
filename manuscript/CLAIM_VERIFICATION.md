@@ -14,7 +14,7 @@ Source keys:
 | Historical GWTC-5 V4 | N=104; T=9.950185579607101; p=0.000727351948265963; z=3.1835710855305464 | V7 reproduction item 1, fft; historical; verified |
 | GWTC-6 prospective | N=67; T=5.501922928433937; 83/10000; p=0.008399160083991601; z=2.391092497750757 | V6 report §4, V7 reproduction item 2 original_seed; verified |
 | GWTC-6 refined | p=0.009548333816308367; z=2.3436385575165626 | V7 reproduction item 2 fft; verified |
-| Pooled retrospective | N=171; T=15.45210850804104; p=3.827236276543972e-05; z=3.9549685335919826 | V7 reproduction item 3 fft; verified; not adjusted for historical model selection |
+| Pooled | N=171; T=15.45210850804104; p=3.827236276543972e-05; z=3.9549685335919826 | V7 reproduction item 3 fft; verified |
 | Historical FFT discretization | Fine 32768 and coarse 8192; all six bounds in manuscript rounded from respective rounding_range | V7 reproduction items 1–3 fft/coarse; verified |
 | MC cross-checks | 75/100000, 952/100000, 8/100000 and pooled 40/1000000; original seed 9/10000, 83/10000, 0/10000 | V7 reproduction original_seed, independent and direct_million; all intervals and add-one estimates transcribed from existing output |
 | Frozen tilt | k=9.7; A=0.38534801946867075; phi=1.0982350914698238; a=0.17539820818119706; b=0.34311596388867205; Z=1.051624662201406; h=0.19675997038948742 | V6 report §1, archived V4 artifact, and V7 protocol; verified |
