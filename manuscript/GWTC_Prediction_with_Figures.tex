@@ -137,7 +137,11 @@ The registered Monte Carlo test yielded 83 exceedances in 10,000 trials
 criterion. Later numerical convolution of the same fixed KDE null gives
 $p=0.00954833$ ($2.344\sigma$). Pooling the 104 historical and 67 prospective
 events gives $T=15.45210850804104$, $p=3.82724\times10^{-5}$ and
-$3.955\sigma$. The next prospective test is registered for the first
+$3.955\sigma$. Across all 344 historical and prospective events, the
+fixed-model nominal equivalent is $5.275\sigma$. Conditional refitting
+at fixed frequency and bandwidth yields $5.229\sigma$, and additional
+bandwidth reselection yields $4.761\sigma$ under the KDE null.
+The next prospective test is registered for the first
 complete official GWTC-7.0 release, without changing the model. These results
 establish a positive prospective test under a specified detected-mass null.
 The GWTC-6 result passes with any single event removed
@@ -1132,6 +1136,63 @@ upper tail more precisely. All figures and calculations in this section come fro
 \href{https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/REPRODUCTION.json}{REPRODUCTION.json}
 and the original report.
 
+\subsection{Historical catalog accumulation and conditional refitting}
+The frozen V4 score was evaluated on 344 unique events spanning the
+training catalogs, historical GWTC-5 and prospective GWTC-6.
+Every disjoint primary-catalog subset contributed a positive likelihood
+gain. The combined statistic is $T=27.749374255$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Frozen V4 likelihood accumulation by primary catalog label.
+Running significance is the nominal fixed-model KDE equivalent.}
+\begin{tabular}{lrrr}
+\toprule
+Subset & $N$ & $T$ & Running $\sigma$\\
+\midrule
+GWTC-1 &1&0.5538&0.881\\
+GWTC-2.1 &40&2.0051&1.594\\
+IAS-O3a &10&1.5831&2.030\\
+GWTC-3 &34&6.7331&3.440\\
+GWTC-4.1 &88&1.4222&3.502\\
+GWTC-5 &104&9.9502&4.722\\
+GWTC-6 &67&5.5019&5.275\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conditional parametric-bootstrap calibration draws 173 training and
+171 evaluation observations from the frozen KDE null per replicate.
+At fixed $k=9.7$, Tier A reconstructs the training KDE at fixed bandwidth
+and refits both harmonic coefficients using the original likelihood
+objective and coefficient bounds. Tier B additionally reselects the
+bandwidth by leave-one-out likelihood over the original seven candidates.
+Importance sampling estimates the rare-event tails using 12,000 catalogs
+with likelihood-ratio weights. The complete historical frequency-selection
+calibration remains a separate endpoint.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All-event KDE significance estimates. Intervals are approximate
+95\% Monte Carlo intervals for the weighted tail estimates.}
+\begin{tabular}{lccc}
+\toprule
+Calibration & $p$ & MC interval & $\sigma$\\
+\midrule
+Fixed reference & $6.63548\,10^{-8}$ & --- & 5.275\\
+Tier A & $8.5400\,10^{-8}$ & $[6.8065,10.273]10^{-8}$ & 5.229\\
+Tier B & $9.6422\,10^{-7}$ & $[5.9590,13.325]10^{-7}$ & 4.761\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Tier A conditional tail corresponds to approximately one in
+11.7 million null catalogs; Tier B corresponds to one in 1.04 million.
+The frozen score, simulation implementation and receipts are archived
+in \href{https://github.com/rickyjreyes/GWTC/pull/34}{PR 34} and
+\href{https://github.com/rickyjreyes/GWTC/pull/35}{PR 35}.
+The prospective GWTC-7 endpoint retains its original frozen parameters.
+
 \section{GWTC-7 prospective prediction}
 The registered protocol is fixed in PR 26, which was merged, and
 registration commit
@@ -1223,7 +1284,11 @@ log-periodic spectral equations, with its numerical parameters fixed
 empirically. All V4 parameters were fit on training data only, at
 the pre-registered frequency. Two independent methods selected nearly
 the same frequency (9.60 and 9.79), and the GWTC-6 result passes with
-any single event removed. The registered GWTC-7 primary test is unchanged.
+any single event removed. Across 344 unique events, every catalog subset contributes positively
+to the frozen likelihood ratio. Conditional refitting yields
+$5.229\sigma$ at fixed frequency and bandwidth and $4.761\sigma$
+with bandwidth reselection under the KDE null.
+The registered GWTC-7 primary test is unchanged.
 The evidence warrants further independent testing when the
 official catalog becomes available.
 
