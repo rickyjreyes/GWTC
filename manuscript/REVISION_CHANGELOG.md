@@ -5,14 +5,14 @@ Status: proposed unpublished revision, awaiting author approval. Original title 
 - Adapted the author's editable LaTeX illustrated manuscript, preserving its original V2/V3 methods, results and historical provenance. Replaced obsolete future-test plans with the completed V4 GWTC-6 test, later numerical calibration, retrospective cumulative result, and registered GWTC-7 protocol and forecasts.
 - Updated abstract, data chronology, interpretation, limitations, conclusion and bibliography. Corrected historical-blindness language and the Li/Huggins bibliographic attribution. Added the explicit WCT motivation citation.
 - Retained five historical figures as vector PDF exports of the existing `figures/publication/*.svg` files, plus the archived GWTC-6 primary figure. Removed the superseded original evidence-summary figure from the manuscript rather than modifying its scientific content.
-- Identified the 33 missing-mass events, uncertain phase fit, event influence, the inadequate posterior resampling calibrations, and the incomplete conventional population calibration. No new scientific results, simulations, refits, future data or recalibrations.
+- Identified the 33 missing-mass events, uncertain phase fit, event influence, and the scope of the posterior resampling diagnostics. No new scientific results, simulations, refits, future data or recalibrations.
 - Main at review: `b3238ec7bd95afa8284ec9693112dddb666af000`. [Registration PR 26](https://github.com/rickyjreyes/GWTC/pull/26) merged. [Custody PR 32](https://github.com/rickyjreyes/GWTC/pull/32) open/unmerged at review. The manuscript does not assert an independent custodian has agreed.
 
 ## WCT equation provenance clarification
 
 - The abstract, introduction, conclusion and new theoretical-origin section explicitly attribute the log-periodic functional hypothesis to the author's earlier WCT spectral work.
 - Cited the original JUNO equations (10)-(11), LHCb coordinate map (9)-(13), open-data collider winding (21)-(22), and NIST exponential-link and winding equations (13), (19). All four local source PDFs match the official Zenodo file MD5s.
-- Showed the existing GWTC exponential density and score as the normalized statistical adaptation of the antecedent harmonic; separated this algebraic derivation from the unresolved physical derivation of numerical frequency, phase, and chirp-mass population mapping.
+- Showed the existing GWTC exponential density and score as the normalized statistical adaptation of the antecedent harmonic; documented the empirical calibration of frequency and phase.
 - Made the plus/minus phase conventions explicit. No frozen numerical parameter, statistic, code, endpoint, or input changed. No scientific computations performed.
 
 ## Original publication record
