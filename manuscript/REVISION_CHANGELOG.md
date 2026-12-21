@@ -1,3 +1,7 @@
+# GWTC-7 prediction paper: December 21, 2026
+
+New, separate paper: **A 1.911-Fold Mass Ladder in Gravitational-Wave Chirp Masses: Predicted Before GWTC-6, Recovered in It, and Frozen for GWTC-7** (27 pages), in [`gwtc7/`](gwtc7/) with its [PDF](gwtc7/GWTC_Prediction_with_Figures.pdf), [LaTeX source](gwtc7/GWTC_Prediction_with_Figures.tex), 11 figures, Zenodo-ready zip and [SHA-256 checksums](gwtc7/SHA256SUMS). It does not replace the August 26 and September 2 Zenodo papers. The source in this directory is left unchanged as the earlier record. No frozen input, statistic, endpoint or eligibility rule changed; registration commit `cbbb26c` is untouched.
+
 # Release history: December 21, 2026
 
 December 20 preparation notes for the December 21, 2026 release. Author: Richard J. Reyes. The new release title is Log-Periodic Structure in the GWTC Chirp-Mass Distribution: Prospective Validation and a Frozen GWTC-7 Prediction. PDF synchronization with the new title and date is pending; historical build notes below refer to earlier source states.

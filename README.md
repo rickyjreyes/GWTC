@@ -1,12 +1,14 @@
-# Log-Periodic Structure in the GWTC Chirp-Mass Distribution: Prospective Validation and a Frozen GWTC-7 Prediction
+# A 1.911-Fold Mass Ladder in Gravitational-Wave Chirp Masses: Predicted Before GWTC-6, Recovered in It, and Frozen for GWTC-7
 
 Richard J. Reyes | WCT-motivated gravitational-wave catalog research
 
-## December 21, 2026 release
+## GWTC-7 prediction paper (December 21, 2026)
 
-[LaTeX source](manuscript/GWTC_Prediction_with_Figures.tex) · [Scientific figures](manuscript/figures/) · [GWTC-7 frozen prediction](validation/GWTC7/)
+**A 1.911-Fold Mass Ladder in Gravitational-Wave Chirp Masses: Predicted Before GWTC-6, Recovered in It, and Frozen for GWTC-7** (27 pages)
 
-The new release incorporates prospective GWTC-6 validation, the 344-event cumulative analysis (5.275σ fixed-model reference, 5.229σ conditional fixed-frequency and fixed-bandwidth calibration, 4.761σ with bandwidth reselection), and the registered GWTC-7 prediction. Earlier August and September publications remain historical source records. The compiled PDF awaits synchronization with the new title and date.
+[PDF](manuscript/gwtc7/GWTC_Prediction_with_Figures.pdf) · [LaTeX source](manuscript/gwtc7/GWTC_Prediction_with_Figures.tex) · [Figures](manuscript/gwtc7/figures/) · [Zenodo-ready source package (zip)](https://github.com/rickyjreyes/GWTC/raw/main/manuscript/gwtc7/GWTC7_Mass_Ladder_source.zip) · [SHA-256 checksums](manuscript/gwtc7/SHA256SUMS) · [GWTC-7 frozen prediction](validation/GWTC7/)
+
+A separate paper registering the GWTC-7 prediction and reporting results so far: prospective GWTC-6 validation, the 344-event cumulative analysis (5.275σ fixed-model reference, 5.229σ conditional fixed-frequency and fixed-bandwidth calibration, 4.761σ with bandwidth reselection), and the registered GWTC-7 test (commit `cbbb26c`). It does not replace the earlier Zenodo papers ([original, August 26, 2026](https://doi.org/10.5281/zenodo.22118639); [illustrated, September 2, 2026](https://doi.org/10.5281/zenodo.22256802)). The earlier editable source remains in [`manuscript/`](manuscript/).
 
 ## GWTC-6.0: successful prospective prediction
 
