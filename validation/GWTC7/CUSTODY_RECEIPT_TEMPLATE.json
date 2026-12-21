@@ -1,0 +1,17 @@
+{
+  "catalog": "GWTC-7.0",
+  "official_names": [],
+  "raw_sha256": null,
+  "manifest": "aced671f0e678243fd89f596cc5acdb83179ba801282182d8a9c7c44f5bf3b48",
+  "source_url": null,
+  "retrieved_utc": null,
+  "official_release_url": null,
+  "official_release_publication": null,
+  "official_roster_url": null,
+  "official_roster_sha256": null,
+  "identity_audit_sha256": null,
+  "registered_commit": "cbbb26c6695309109a1565c2bd1e8bc88826b190",
+  "custodian_identity": null,
+  "custodian_attestation": null,
+  "operator_prior_access_attestation": null
+}
