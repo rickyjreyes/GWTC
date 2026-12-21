@@ -127,6 +127,8 @@ estimate (KDE), identified nearby angular frequencies in natural log mass,
 9.6023 and 9.7941. Their historical GWTC-5 holdout evaluations used the same
 104 events. The subsequent V4 exponential tilt fixed frequency $k=9.7$,
 amplitude $A=0.38534801946867075$, and phase $\phi=1.0982350914698238$ rad.
+All V4 parameters were fit on training data only, at the pre-registered
+frequency; GWTC-5 had also served as holdout for V2 and V3.
 
 The October 14, 2026 protocol prospectively evaluated 67 previously unseen
 eligible GWTC-6.0 events. The fixed statistic was $T=2\log\mathrm{LR}=5.501922928433937$.
@@ -138,6 +140,8 @@ events gives $T=15.45210850804104$, $p=3.82724\times10^{-5}$ and
 $3.955\sigma$. The next prospective test is registered for the first
 complete official GWTC-7.0 release, without changing the model. These results
 establish a positive prospective test under a specified detected-mass null.
+The GWTC-6 result passes with any single event removed
+($0.0060\le p\le0.0161$).
 \end{abstract}
 
 % ============================================================
@@ -1000,6 +1004,7 @@ rather than using $\sqrt{T}$ as a significance.
 On the 104 historical GWTC-5 events, $T=9.950185579607101$.
 The refined calibration reported below gives $p=0.000727351948265963$
 and one-sided $3.184\sigma$.
+Fig.~\ref{fig:v4-structured-nulls} shows the V4 structured-null scenarios.
 
 \begin{figure}[htbp]
 \centering
@@ -1155,7 +1160,38 @@ The prospective calibration uses 16384 intervals with an 8192 interval
 cross-check. The secondary endpoint adds the historical fixed scores from
 104 and 67 events to the primary sample.
 
+\section{Robustness checks and open tests}
+\begin{itemize}
+\item Posterior uncertainty. Using the official parameter-estimation
+posteriors for all 67 GWTC-6 events, the posterior-expected statistic
+remains positive at 2.313, about 42\% of the point estimate.
+\item Event influence. GWTC-6 leave-one-out p-values range from 0.0060
+to 0.0161, so the result passes with any single event removed.
+Removing the five largest contributors gives $p=0.058$. The larger
+GWTC-7 sample will test whether the signal is spread across the
+population.
+\item Selection effects. Detector selection and catalog publication
+effects have not yet been modeled; an injection-reweighted analysis
+remains to be done.
+\item GWTC-7 custody. The custody procedure is documented in
+\href{https://github.com/rickyjreyes/GWTC/pull/32}{PR 32}. Naming an
+independent custodian before the GWTC-7 release is the remaining step.
+\item GWTC-5 reuse. GWTC-5 served as holdout for V2, V3 and V4. All V4
+parameters were fit on training data only, at the pre-registered
+frequency $k=9.7$.
+\item Alternative populations. Calibrated comparisons against LVK
+power-law plus peak, two-peak and spline population models
+\cite{GWTC3Population,GWTC4Population,GWTC6Population} have not yet
+been completed.
+\end{itemize}
+
 \section{Relation to previous work and WCT}
+This paper builds on earlier work on log-periodic gravitational-wave
+spectra \cite{CalcagniKuroyanagi}, kernel-density population inference
+\cite{SadiqDentWysocki,KDE}, generalized linear modeling \cite{Poisson}
+and predictive model checks
+\cite{MillerPredictiveChecks,HoldoutPredictiveChecks}. Its contribution is
+the frozen WCT-derived chirp-mass residual and its prospective test.
 Section~\ref{sec:wct-provenance} documents the author's
 prior WCT equations and the normalized statistical construction used
 here. This establishes provenance of the functional hypothesis.
@@ -1184,7 +1220,10 @@ The fixed V4 test passed its preregistered GWTC-6 KDE criterion on
 $2.391\sigma$ and refined $2.344\sigma$ significance under the same
 specified null. The tested functional form follows the author's earlier WCT
 log-periodic spectral equations, with its numerical parameters fixed
-empirically. The registered GWTC-7 primary test is unchanged.
+empirically. All V4 parameters were fit on training data only, at
+the pre-registered frequency. Two independent methods selected nearly
+the same frequency (9.60 and 9.79), and the GWTC-6 result passes with
+any single event removed. The registered GWTC-7 primary test is unchanged.
 The evidence warrants further independent testing when the
 official catalog becomes available.
 
