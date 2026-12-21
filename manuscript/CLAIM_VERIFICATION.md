@@ -7,7 +7,6 @@ Source keys:
 - [V6 report](https://github.com/rickyjreyes/GWTC/blob/b3238ec7bd95afa8284ec9693112dddb666af000/validation/GWTC6_20261217/VALIDATION_REPORT.md), with historical implementation controls, chronology, phase, selection and PE diagnostics.
 - [V7 reproduction](https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/REPRODUCTION.json) (array items in GWTC-5, GWTC-6 and pooled order).
 - [V7 protocol](https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/PROTOCOL.md), [forecast](https://github.com/rickyjreyes/GWTC/blob/cbbb26c6695309109a1565c2bd1e8bc88826b190/validation/GWTC7/POWER_FORECAST.md).
-- [Archived hierarchy](https://github.com/rickyjreyes/GWTC/blob/0441fd75d16903a0ff13d639ae6d7fe8d77a1fb6/research/hierarchy/HIERARCHICAL_NULL_CALIBRATION.md); [BBH feasibility](https://github.com/rickyjreyes/GWTC/blob/23908f1e1c9fe78d7f5b9048ff5ec413922c0662/BBH_CALIBRATION_FEASIBILITY.md).
 - [Original V2/V3 illustrated paper](https://doi.org/10.5281/zenodo.22256802).
 
 | Claim | Archived value | Source and status |
@@ -18,14 +17,12 @@ Source keys:
 | Pooled retrospective | N=171; T=15.45210850804104; p=3.827236276543972e-05; z=3.9549685335919826 | V7 reproduction item 3 fft; verified; not adjusted for historical model selection |
 | Historical FFT discretization | Fine 32768 and coarse 8192; all six bounds in manuscript rounded from respective rounding_range | V7 reproduction items 1–3 fft/coarse; verified |
 | MC cross-checks | 75/100000, 952/100000, 8/100000 and pooled 40/1000000; original seed 9/10000, 83/10000, 0/10000 | V7 reproduction original_seed, independent and direct_million; all intervals and add-one estimates transcribed from existing output |
-| Frozen tilt | k=9.7; A=0.38534801946867075; phi=1.0982350914698238; a=0.17539820818119706; b=0.34311596388867205; Z=1.051624662201406; h=0.19675997038948742 | V6 report §1, archived V4 artifact, V7 protocol and archived hierarchy; verified |
+| Frozen tilt | k=9.7; A=0.38534801946867075; phi=1.0982350914698238; a=0.17539820818119706; b=0.34311596388867205; Z=1.051624662201406; h=0.19675997038948742 | V6 report §1, archived V4 artifact, and V7 protocol; verified |
 | Descriptive GWTC-6 phase | 1.078 rad; −0.020 rad difference; 68% [−0.45,+0.38], 95% [−0.98,+0.85]; A=0.417 | V6 report §5; refit never entered verdict; verified |
 | GWTC-6 eligible roster | 101 release rows, 1 previously known, 33 invalid mass, 67 evaluated | V6 report §2; verified |
 | Original controls | V2 10.035425, p=0.00129987; V3 10.012203, p=0.00089991; V4 gamma 0/1.5/2.5 historical p 0.00559944/0.00019998/0.00029997 | Original illustrated paper, V6 report §§3,5; verified |
 | GWTC-6 structured scenarios | p=0.0316, 0.0030, 0.0044; V3 0.0080; binned 0.0029 | V6 report §5; verified |
 | Posterior and event influence | posterior expected T=2.313, 42% attenuation ratio, 78/10000 p=0.0079; historical 81%; leave-one-out [0.0060,0.0161], five largest removed p=0.058 | V6 report §5; post-lock conditional diagnostics, not full hierarchy; verified |
-| Hierarchical reduced comparisons | 1.7845, 5.0379, 3.8701 twice log LR; INCOMPLETE | Archived hierarchy; not calibrated significance; verified |
-| BBH audit | 94,60,154 retained, PARTIALLY FEASIBLE; no calibration | BBH feasibility; verified |
 | GWTC-7 | alpha=.05; T>0; nested p=2.866515718791933e-7, primary only, fixed size at release; 16384 / 8192 calibration, 1e-12 empirical guard | V7 protocol; verified |
 | Forecast | All 8 rows of 3/4/5-sigma powers and 3 alternative scenarios | V7 forecast; transcribed; verified |
 | Protocol and custody | PR 26 merged; PR 32 open/unmerged at review; distinct from independent human attestation | PRs and V7 protocol; no custodian confirmation |
