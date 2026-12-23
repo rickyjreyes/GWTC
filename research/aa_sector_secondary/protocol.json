@@ -1,0 +1,44 @@
+{
+  "name": "AA_SECTOR_SECONDARY_TRANSITIONS_V1",
+  "status": "preregistered; frozen before any statistic on these frequencies was computed",
+  "hypothesis": "H_AA: the GWTC chirp-mass recurrence k = 9.7 is the ground transition 3 -> 11 of the doubly antiperiodic (AA) sector of the flat torus N = a^2 + 2b^2 (math PR 125). If so, the other AA transitions are candidate secondary recurrences.",
+  "origin_of_frequencies": "AA levels in units of N/4 are 3, 11, 19, 27 (all = 3 mod 8; Lean: ReyesMath.HarmonicMap.aa_residue). Every transition among these four lowest levels except the primary 3 -> 11, with k = 4 pi / ln(N_j / N_i), and k below 0.95 times the binning Nyquist limit.",
+  "frequencies": {
+    "3->27": 5.7192017347602535,
+    "3->19": 6.807990522103969,
+    "11->27": 13.99464142149038,
+    "11->19": 22.99243494699827
+  },
+  "excluded": {"3->11": "primary, already known (k = 9.672 vs 9.7)", "19->27": "k = 35.76, above Nyquist"},
+  "data": {
+    "table": "validation/GWTC6_20261217/data/gwtc6_cumulative_clean.csv",
+    "table_sha256": "39c9603c5df14076f6b3a9c74400c217663e685c5706f77fcd1d4713a5bbed71",
+    "selection": "is_primary_entry == True, p_astro >= 0.5, finite positive M_chirp (source frame)",
+    "observable": "ell = ln(M_chirp / Msun)"
+  },
+  "model": {
+    "bins": 40,
+    "range": "observed min to max of ell",
+    "baseline": "Poisson polynomial log-rate GLM, degree 7 (as GWTC_STRICT_FROZEN_MODE_V1)",
+    "per_frequency": "deviance improvement Delta D_k from adding cos(k ell), sin(k ell) and a constant at fixed k (scripts/wct_gwtc_lib.delta_d_at_k); free phase and amplitude",
+    "statistic": "T = sum of Delta D_k over the four frozen frequencies"
+  },
+  "nulls": {
+    "A_poisson": "parametric Poisson bootstrap from the fitted baseline, baseline refit per replicate, same statistic; 10000 replicates; seed 20261223",
+    "B_look_elsewhere": "the same statistic on the observed data at 10000 random 4-tuples of k drawn log-uniformly on [4.5, 0.95 Nyquist], each k at least 1.0 from 9.7; seed 20261224"
+  },
+  "decision": {
+    "SUPPORT": "p_A < 0.05 and p_B < 0.05",
+    "NO_SUPPORT": "otherwise",
+    "asymmetry": "H_AA predicts where secondary recurrences may appear, not their amplitudes. NO_SUPPORT does not refute H_AA; SUPPORT would be evidence that the AA transition set is special in these data. Neither outcome changes the frozen k = 9.7 protocol or the GWTC-6 result."
+  },
+  "descriptive_only": [
+    "Delta D at each frozen frequency, with its local chi^2_2 tail",
+    "the same T for the PP, AP and PA sectors' transitions among their four lowest nonzero levels, excluding each sector's ground transition and any k within 1.0 of 9.7",
+    "Delta D at the primary 3 -> 11 frequency 9.672"
+  ],
+  "disclosures": [
+    "The repository holds earlier full k-scans of GWTC catalogs (V1-V4). They were not inspected in preparing this protocol. The frozen frequencies follow from the AA level sequence alone and were not chosen by looking at any curve.",
+    "The sample includes the events used to find k = 9.7. Those events fixed only the primary frequency, which this test excludes."
+  ]
+}
