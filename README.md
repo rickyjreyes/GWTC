@@ -182,3 +182,14 @@ Download the current [GWOSC catalog-index JSON](https://gwosc.org/api/v2/catalog
 
 No GWTC-7 result is reported. The WCT-motivated log-domain residual is a diagnostic of a specified reference density. It does not prove WCT and does not replace LVK population inference.
 Any physical interpretation requires independent confirmation.
+
+## Licence
+
+**All rights reserved.** You may run this repository for non-commercial scientific review,
+verification and replication, and publish what you find, including criticism. Any other use,
+including commercial use and redistribution, needs the author's written permission, and no patent
+licence is granted. The [LICENSE](LICENSE) has the full terms. It is a custom licence that legal
+counsel has not yet reviewed.
+
+Gravitational-wave catalogue data keep their own terms. Third-party material and works published
+elsewhere keep their own licences.
