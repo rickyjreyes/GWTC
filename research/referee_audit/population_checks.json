@@ -1,0 +1,323 @@
+{
+  "schema": "RETROSPECTIVE_POPULATION_CHECKS",
+  "reference_loglik": {
+    "GWTC5": {
+      "KDE": -76.97138419478696,
+      "tilted_KDE": -71.99629140498341
+    },
+    "GWTC6": {
+      "KDE": -60.54644935004734,
+      "tilted_KDE": -57.79548788583037
+    }
+  },
+  "gmm_training_only_cv": [
+    {
+      "components": 1,
+      "cv_loglik": -198.24491359627856,
+      "BIC": 393.88552444753543,
+      "training_loglik": -191.78947062926994,
+      "GWTC5_loglik": -97.41055154910339,
+      "GWTC6_loglik": -69.52210064369436,
+      "means": [
+        3.007087787663154
+      ],
+      "standard_deviations": [
+        0.7332739666667969
+      ],
+      "weights": [
+        1.0
+      ]
+    },
+    {
+      "components": 2,
+      "cv_loglik": -176.96926279931805,
+      "BIC": 359.0217834914338,
+      "training_loglik": -166.62766275947243,
+      "GWTC5_loglik": -81.96889662274683,
+      "GWTC6_loglik": -65.38439181728555,
+      "means": [
+        3.416239777024527,
+        2.129887935163187
+      ],
+      "standard_deviations": [
+        0.32926907757076723,
+        0.5741431796604595
+      ],
+      "weights": [
+        0.6819283993333166,
+        0.31807160066668333
+      ]
+    },
+    {
+      "components": 3,
+      "cv_loglik": -170.09364624998196,
+      "BIC": 343.7384344193609,
+      "training_loglik": -151.25605083168932,
+      "GWTC5_loglik": -69.47010326336311,
+      "GWTC6_loglik": -56.79516525250784,
+      "means": [
+        3.3441033343744953,
+        2.0836398111050096,
+        1.637879016541461
+      ],
+      "standard_deviations": [
+        0.3875129217617014,
+        0.07091063205945525,
+        0.6692554704928414
+      ],
+      "weights": [
+        0.7650698662550651,
+        0.14318881618678342,
+        0.09174131755815147
+      ]
+    },
+    {
+      "components": 4,
+      "cv_loglik": -170.46200591666033,
+      "BIC": 349.7287402924382,
+      "training_loglik": -146.52126637648132,
+      "GWTC5_loglik": -65.05067581313281,
+      "GWTC6_loglik": -55.0546502544704,
+      "means": [
+        3.2357390513610125,
+        1.7250791262405025,
+        2.0845357462168868,
+        3.402725586901771
+      ],
+      "standard_deviations": [
+        0.5557272462366495,
+        0.7315635245351508,
+        0.06886401595794148,
+        0.22807376680359728
+      ],
+      "weights": [
+        0.3367606694282031,
+        0.09691503505742143,
+        0.1341340455966517,
+        0.43219024991772376
+      ]
+    },
+    {
+      "components": 5,
+      "cv_loglik": -157.38884199407386,
+      "BIC": 362.78145213843266,
+      "training_loglik": -145.31768490773186,
+      "GWTC5_loglik": -65.40312796817929,
+      "GWTC6_loglik": -55.45262053930518,
+      "means": [
+        3.3552285888282953,
+        2.082539067585631,
+        3.7509804360229286,
+        1.4673434934394738,
+        2.710824757685252
+      ],
+      "standard_deviations": [
+        0.1883522453025177,
+        0.0721442329482797,
+        0.3205477802760189,
+        0.591214710178737,
+        0.20921068605869578
+      ],
+      "weights": [
+        0.47272163404624556,
+        0.1477772077107689,
+        0.1719306608584235,
+        0.07587484670917571,
+        0.13169565067538638
+      ]
+    },
+    {
+      "components": 6,
+      "cv_loglik": -168.91312568684108,
+      "BIC": 376.32802759857873,
+      "training_loglik": -144.36103524605824,
+      "GWTC5_loglik": -65.34764755328978,
+      "GWTC6_loglik": -56.212920588633644,
+      "means": [
+        3.355664842517653,
+        2.08104459484255,
+        2.700832203935164,
+        0.4508262338463171,
+        3.7453315492886996,
+        1.5174028616844346
+      ],
+      "standard_deviations": [
+        0.19022133500725846,
+        0.07405271145593659,
+        0.2103498281877456,
+        0.28426538254015027,
+        0.3250319472913679,
+        0.27847402618743583
+      ],
+      "weights": [
+        0.4738199848262967,
+        0.154268003559394,
+        0.13553677887519028,
+        0.012063049811839734,
+        0.17244526059958723,
+        0.05186692232769201
+      ]
+    }
+  ],
+  "gmm_cv_winner": 5,
+  "gmm_cv_winner_fixed_score_null": {
+    "GWTC5": {
+      "T": 9.950185579607101,
+      "hits": 57785,
+      "n": 200000,
+      "p": 0.2889285553572232,
+      "CI95": [
+        0.28693909414684154,
+        0.29091702516300066
+      ]
+    },
+    "GWTC6": {
+      "T": 5.501922928433939,
+      "hits": 81921,
+      "n": 200000,
+      "p": 0.4096079519602402,
+      "CI95": [
+        0.40744862560570394,
+        0.41176399470886
+      ]
+    }
+  },
+  "spline_training_only_cv": [
+    {
+      "n_basis_requested": 6,
+      "lambda": 0.01,
+      "cv_loglik": -183.67760541776784,
+      "GWTC5_loglik": -94.2360286034372,
+      "GWTC6_loglik": -67.19165303679216,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 6,
+      "lambda": 0.1,
+      "cv_loglik": -188.11417766845776,
+      "GWTC5_loglik": -97.49036791540564,
+      "GWTC6_loglik": -68.45937518543606,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 6,
+      "lambda": 1,
+      "cv_loglik": -204.6675759030869,
+      "GWTC5_loglik": -111.60104490717649,
+      "GWTC6_loglik": -75.45206307563129,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 6,
+      "lambda": 10,
+      "cv_loglik": -254.38988564004285,
+      "GWTC5_loglik": -146.07060414339804,
+      "GWTC6_loglik": -95.42605754110174,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 10,
+      "lambda": 0.01,
+      "cv_loglik": -174.8697807220101,
+      "GWTC5_loglik": -82.51968915419833,
+      "GWTC6_loglik": -62.52731397848845,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 10,
+      "lambda": 0.1,
+      "cv_loglik": -177.45215071421092,
+      "GWTC5_loglik": -89.13673455443242,
+      "GWTC6_loglik": -65.26916867115737,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 10,
+      "lambda": 1,
+      "cv_loglik": -186.8413196673058,
+      "GWTC5_loglik": -97.65725244489579,
+      "GWTC6_loglik": -68.78416675097515,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 10,
+      "lambda": 10,
+      "cv_loglik": -208.97797954247943,
+      "GWTC5_loglik": -114.67571906821182,
+      "GWTC6_loglik": -77.28200050879829,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 14,
+      "lambda": 0.01,
+      "cv_loglik": -165.1119234434857,
+      "GWTC5_loglik": -72.58660934895227,
+      "GWTC6_loglik": -58.92128474576198,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 14,
+      "lambda": 0.1,
+      "cv_loglik": -167.3236882307219,
+      "GWTC5_loglik": -77.97062216695635,
+      "GWTC6_loglik": -61.651815537353215,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 14,
+      "lambda": 1,
+      "cv_loglik": -176.5275246794841,
+      "GWTC5_loglik": -89.08451271035796,
+      "GWTC6_loglik": -66.11215992997288,
+      "converged": true
+    },
+    {
+      "n_basis_requested": 14,
+      "lambda": 10,
+      "cv_loglik": -191.64324547651483,
+      "GWTC5_loglik": -101.3589254821775,
+      "GWTC6_loglik": -70.82790341684282,
+      "converged": true
+    }
+  ],
+  "spline_cv_winner": {
+    "n_basis_requested": 14,
+    "lambda": 0.01,
+    "cv_loglik": -165.1119234434857,
+    "GWTC5_loglik": -72.58660934895227,
+    "GWTC6_loglik": -58.92128474576198,
+    "converged": true
+  },
+  "coordinate_equivalence": {
+    "GWTC5_mass": {
+      "T": 9.950185579607105,
+      "difference": 3.552713678800501e-15
+    },
+    "GWTC5_log10_mass": {
+      "T": 9.950185579607105,
+      "difference": 3.552713678800501e-15
+    },
+    "GWTC5_mass_squared": {
+      "T": 9.95018557960708,
+      "difference": -2.1316282072803006e-14
+    },
+    "GWTC6_mass": {
+      "T": 5.501922928433934,
+      "difference": -5.329070518200751e-15
+    },
+    "GWTC6_log10_mass": {
+      "T": 5.501922928433936,
+      "difference": -2.6645352591003757e-15
+    },
+    "GWTC6_mass_squared": {
+      "T": 5.501922928433929,
+      "difference": -9.769962616701378e-15
+    }
+  },
+  "GWTC6_eligibility": {
+    "ELIGIBLE_BUT_NO_SOURCE_FRAME_CHIRP_MASS_(NO_PE;_COUNTED_INVALID_MASS)": 33,
+    "EXCLUDED_ALREADY_IN_HISTORICAL_TABLE": 1,
+    "INCLUDED": 67
+  },
+  "limit": "Conditional detected-event models; no injection calibration, nuisance or PE integration."
+}
