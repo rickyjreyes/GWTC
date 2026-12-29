@@ -1,0 +1,356 @@
+{
+  "scope": "retrospective conditional local-grid plug-in bootstrap; fixed archived KDE, point-estimate masses, not unconditional or global confidence coverage",
+  "grid": [
+    7,
+    13,
+    0.05
+  ],
+  "calibration_n": 2500,
+  "validation_n": 2500,
+  "seed": 2026122907,
+  "results": {
+    "GWTC-4 training": {
+      "n": 173,
+      "local_hat": 9.75,
+      "nominal_region": [
+        [
+          9.0,
+          10.45
+        ]
+      ],
+      "observed_D_at_frozen_k": 0.011807459692901645,
+      "scenarios": {
+        "local_MLE": {
+          "true_k": 9.75,
+          "a": 0.13028724689907276,
+          "b": 0.36277345877528405,
+          "critical95": 4.66639403465439,
+          "validation_nominal": {
+            "hits": 2261,
+            "n": 2500,
+            "fraction": 0.9044,
+            "binomial_CP95": [
+              0.8921953470412112,
+              0.9156474930545306
+            ]
+          },
+          "validation_own_cutoff": {
+            "hits": 2344,
+            "n": 2500,
+            "fraction": 0.9376,
+            "binomial_CP95": [
+              0.927394905914497,
+              0.9467644450329178
+            ]
+          },
+          "observed_region_using_cutoff": [
+            [
+              8.9,
+              10.55
+            ]
+          ],
+          "validation_cross_cutoff": {
+            "local_MLE": {
+              "hits": 2344,
+              "n": 2500,
+              "fraction": 0.9376,
+              "binomial_CP95": [
+                0.927394905914497,
+                0.9467644450329178
+              ]
+            },
+            "frozen": {
+              "hits": 2364,
+              "n": 2500,
+              "fraction": 0.9456,
+              "binomial_CP95": [
+                0.9359742668667971,
+                0.9541641931782033
+              ]
+            }
+          }
+        },
+        "frozen": {
+          "true_k": 9.7,
+          "a": 0.17539820818119709,
+          "b": 0.34311596388867205,
+          "critical95": 4.652285550786303,
+          "validation_nominal": {
+            "hits": 2297,
+            "n": 2500,
+            "fraction": 0.9188,
+            "binomial_CP95": [
+              0.9073954617596283,
+              0.9292116255993426
+            ]
+          },
+          "validation_own_cutoff": {
+            "hits": 2364,
+            "n": 2500,
+            "fraction": 0.9456,
+            "binomial_CP95": [
+              0.9359742668667971,
+              0.9541641931782033
+            ]
+          },
+          "observed_region_using_cutoff": [
+            [
+              8.9,
+              10.55
+            ]
+          ],
+          "validation_cross_cutoff": {
+            "local_MLE": {
+              "hits": 2343,
+              "n": 2500,
+              "fraction": 0.9372,
+              "binomial_CP95": [
+                0.9269671630188929,
+                0.9463932212613786
+              ]
+            },
+            "frozen": {
+              "hits": 2364,
+              "n": 2500,
+              "fraction": 0.9456,
+              "binomial_CP95": [
+                0.9359742668667971,
+                0.9541641931782033
+              ]
+            }
+          }
+        }
+      }
+    },
+    "GWTC-5": {
+      "n": 104,
+      "local_hat": 9.95,
+      "nominal_region": [
+        [
+          8.8,
+          11.15
+        ]
+      ],
+      "observed_D_at_frozen_k": 0.15284303535204558,
+      "scenarios": {
+        "local_MLE": {
+          "true_k": 9.95,
+          "a": -0.24626414897834512,
+          "b": 0.4244920235927723,
+          "critical95": 4.920639194596309,
+          "validation_nominal": {
+            "hits": 2269,
+            "n": 2500,
+            "fraction": 0.9076,
+            "binomial_CP95": [
+              0.8955656542346178,
+              0.9186692851099316
+            ]
+          },
+          "validation_own_cutoff": {
+            "hits": 2370,
+            "n": 2500,
+            "fraction": 0.948,
+            "binomial_CP95": [
+              0.9385580094236777,
+              0.9563740861737203
+            ]
+          },
+          "observed_region_using_cutoff": [
+            [
+              8.6,
+              11.350000000000001
+            ]
+          ],
+          "validation_cross_cutoff": {
+            "local_MLE": {
+              "hits": 2370,
+              "n": 2500,
+              "fraction": 0.948,
+              "binomial_CP95": [
+                0.9385580094236777,
+                0.9563740861737203
+              ]
+            },
+            "frozen": {
+              "hits": 2330,
+              "n": 2500,
+              "fraction": 0.932,
+              "binomial_CP95": [
+                0.9214160855914683,
+                0.9415576510242833
+              ]
+            }
+          }
+        },
+        "frozen": {
+          "true_k": 9.7,
+          "a": 0.17539820818119709,
+          "b": 0.34311596388867205,
+          "critical95": 5.452957297337369,
+          "validation_nominal": {
+            "hits": 2229,
+            "n": 2500,
+            "fraction": 0.8916,
+            "binomial_CP95": [
+              0.8787517725628098,
+              0.9035224707003515
+            ]
+          },
+          "validation_own_cutoff": {
+            "hits": 2366,
+            "n": 2500,
+            "fraction": 0.9464,
+            "binomial_CP95": [
+              0.9368349665257338,
+              0.954901377685736
+            ]
+          },
+          "observed_region_using_cutoff": [
+            [
+              8.55,
+              11.45
+            ]
+          ],
+          "validation_cross_cutoff": {
+            "local_MLE": {
+              "hits": 2398,
+              "n": 2500,
+              "fraction": 0.9592,
+              "binomial_CP95": [
+                0.9506892781780254,
+                0.9666122784270306
+              ]
+            },
+            "frozen": {
+              "hits": 2366,
+              "n": 2500,
+              "fraction": 0.9464,
+              "binomial_CP95": [
+                0.9368349665257338,
+                0.954901377685736
+              ]
+            }
+          }
+        }
+      }
+    },
+    "GWTC-6": {
+      "n": 67,
+      "local_hat": 10.85,
+      "nominal_region": [
+        [
+          9.85,
+          11.65
+        ]
+      ],
+      "observed_D_at_frozen_k": 4.771076959127541,
+      "scenarios": {
+        "local_MLE": {
+          "true_k": 10.85,
+          "a": -0.11706304613331697,
+          "b": -0.5615132562697753,
+          "critical95": 5.009303370526496,
+          "validation_nominal": {
+            "hits": 2265,
+            "n": 2500,
+            "fraction": 0.906,
+            "binomial_CP95": [
+              0.8938799985538982,
+              0.9171588939755442
+            ]
+          },
+          "validation_own_cutoff": {
+            "hits": 2368,
+            "n": 2500,
+            "fraction": 0.9472,
+            "binomial_CP95": [
+              0.9376962101677049,
+              0.9556380126311913
+            ]
+          },
+          "observed_region_using_cutoff": [
+            [
+              9.7,
+              11.8
+            ]
+          ],
+          "validation_cross_cutoff": {
+            "local_MLE": {
+              "hits": 2368,
+              "n": 2500,
+              "fraction": 0.9472,
+              "binomial_CP95": [
+                0.9376962101677049,
+                0.9556380126311913
+              ]
+            },
+            "frozen": {
+              "hits": 2291,
+              "n": 2500,
+              "fraction": 0.9164,
+              "binomial_CP95": [
+                0.9048558084595624,
+                0.9269572763269681
+              ]
+            }
+          }
+        },
+        "frozen": {
+          "true_k": 9.7,
+          "a": 0.17539820818119709,
+          "b": 0.34311596388867205,
+          "critical95": 5.946726915229202,
+          "validation_nominal": {
+            "hits": 2127,
+            "n": 2500,
+            "fraction": 0.8508,
+            "binomial_CP95": [
+              0.8362237985303684,
+              0.8645491086201624
+            ]
+          },
+          "validation_own_cutoff": {
+            "hits": 2362,
+            "n": 2500,
+            "fraction": 0.9448,
+            "binomial_CP95": [
+              0.9351140999799332,
+              0.9534264705188831
+            ]
+          },
+          "observed_region_using_cutoff": [
+            [
+              7.0,
+              7.3
+            ],
+            [
+              9.55,
+              11.9
+            ]
+          ],
+          "validation_cross_cutoff": {
+            "local_MLE": {
+              "hits": 2426,
+              "n": 2500,
+              "fraction": 0.9704,
+              "binomial_CP95": [
+                0.9629810369571741,
+                0.9766877229780675
+              ]
+            },
+            "frozen": {
+              "hits": 2362,
+              "n": 2500,
+              "fraction": 0.9448,
+              "binomial_CP95": [
+                0.9351140999799332,
+                0.9534264705188831
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
