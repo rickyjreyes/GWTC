@@ -1,0 +1,26 @@
+{
+  "22118639": {
+    "doi": "10.5281/zenodo.22118639",
+    "title": "Log-Periodic Structure in the GWTC Chirp-Mass Distribution: Frozen Holdout Evidence and a Prospective Prediction",
+    "created": "2026-08-26T22:32:36.283935+00:00",
+    "publication_date": "2026-08-27",
+    "sha256": "f07ef31a2863c306cc71802f7bbe209264ab3046b654bd4d48e2f6d9919d78d9",
+    "file_size": 308524
+  },
+  "22256802": {
+    "doi": "10.5281/zenodo.22256802",
+    "title": "Log-Periodic Structure in the GWTC Chirp-Mass Distribution: Frozen Holdout Evidence and a Prospective Prediction",
+    "created": "2026-09-02T14:42:49.653763+00:00",
+    "publication_date": "2026-08-26",
+    "sha256": "72ec33bb8e5afc5593415a05682d9fa5e7071d11a352d3499d063b4b5bab9e0c",
+    "file_size": 455797
+  },
+  "25506439": {
+    "doi": "10.5281/zenodo.25506439",
+    "title": "A 1.911-Fold Log-Periodic Recurrence in Gravitational-Wave Chirp Masses: Prospective Validation in GWTC-6 and a Frozen GWTC-7 Prediction",
+    "created": "2026-12-21T22:37:14.435313+00:00",
+    "publication_date": "2026-12-21",
+    "sha256": "018c4c632345e6d49be246accec2f61bbdf29783a48d72335ad2612a31df2fe9",
+    "file_size": 1035610
+  }
+}

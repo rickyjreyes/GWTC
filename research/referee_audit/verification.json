@@ -1,0 +1,24 @@
+{
+  "reconstructed_numerical_verdict": {
+    "statistic_2loglr": 5.501922928433937,
+    "exceedances": 83,
+    "null_n": 10000,
+    "seed": 20261014,
+    "p": 0.008399160083991601,
+    "exceed_rate_cp95": [
+      0.006616170412782055,
+      0.010278851963669339
+    ],
+    "evaluator_verdict": "PASS_FUTURE_FROZEN_MODE"
+  },
+  "archived_numeric_fields_agree": true,
+  "historical_narrative_generator": "not found in tracked tree or history; no claim of byte-for-byte generation",
+  "point_estimate_scores": [
+    12.297265746866792,
+    9.950185579607101,
+    5.501922928433939
+  ],
+  "PE_expected_statistic": 2.3130771884198835,
+  "PE_event_count": 67,
+  "GWTC7_manifest_sha256": "aced671f0e678243fd89f596cc5acdb83179ba801282182d8a9c7c44f5bf3b48"
+}
